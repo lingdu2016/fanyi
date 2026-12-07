@@ -3,14 +3,23 @@
 """
 from __future__ import annotations
 
+import argparse
 import os
 import sys
 from pathlib import Path
 
-from common import ROOT, load_config
+from common import ROOT, load_config, set_output
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--soft",
+        action="store_true",
+        help="只检查并写出 missing=true/false，不让步骤失败（用于决定是否补跑一次）",
+    )
+    args = parser.parse_args()
+
     keys = [k for k in os.environ.get("KEYS", "").split(",") if k]
     out_dir = os.environ.get("TRANSLATIONS_DIR", "translations")
     lang = os.environ.get("TARGET_LANG", "zh").lower()  # Action 会把语言码转成小写
@@ -26,6 +35,10 @@ def main() -> int:
         else:
             print(f"[缺失] 预期译文不存在或为空：{expected.relative_to(ROOT)}")
             missing.append(key)
+
+    if args.soft:
+        set_output("missing", "true" if missing else "false")
+        return 0
 
     if missing:
         print("\n仓库中实际存在的译文类文件：")

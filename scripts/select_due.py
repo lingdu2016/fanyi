@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import json
 import os
 import sys
 from datetime import datetime
@@ -43,9 +44,10 @@ def main() -> int:
             print(f"[翻译] {p.key}：已过到期时间 {due_at:%m-%d %H:%M}，本月未翻译")
             due.append(p)
 
+    # 每个到期项目对应 matrix 的一项，translate.yml 会逐个项目单独调用翻译 Action
+    matrix = {"include": [{"key": p.key, "file": p.source_path} for p in due]}
     set_output("has_due", "true" if due else "false")
-    set_output("files", ";".join(p.source_path for p in due))
-    set_output("keys", ",".join(p.key for p in due))
+    set_output("matrix", json.dumps(matrix, separators=(",", ":")))
     set_output("month", month)
     return 0
 
