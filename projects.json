@@ -6,12 +6,9 @@
       "cron": "0 3 3 * *"
     },
     {
-      "url": "https://github.com/docker/compose/blob/main/README.md",
+      "url": "https://github.com/pelikhan/action-continuous-translation/blob/main/README.md",
       "cron": "0 3 10 * *"
     },
-    {
-      "url": "https://github.com/coollabsio/coolify/blob/main/README.md",
-      "cron": "0 3 17 * *"
-    }
+
   ]
 }
