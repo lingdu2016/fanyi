@@ -29,6 +29,8 @@ concurrency:
 env:
   TARGET_LANG: zh
   TRANSLATIONS_DIR: translations
+  # 你自己的模型：openai: 前缀表示走 OpenAI 兼容接口（使用 OPENAI_API_BASE 和 OPENAI_API_KEY）
+  MODEL: openai:qwen3.7-plus
 
 jobs:
   translate:
@@ -59,7 +61,10 @@ jobs:
           max_validation_tokens: 2000
           openai_api_key: ${{ secrets.OPENAI_API_KEY }}
           openai_api_base: ${{ vars.OPENAI_API_BASE }}
-          model_alias: ${{ vars.MODEL_ALIAS }}
+          # 别名键名必须带目标语言（官方 Models 文档写法），翻译和校验两行都要写
+          model_alias: |
+            translation_${{ env.TARGET_LANG }}: ${{ env.MODEL }}
+            validation_${{ env.TARGET_LANG }}: ${{ env.MODEL }}
 
       - name: Verify translated files exist
         if: steps.due.outputs.has_due == 'true'
