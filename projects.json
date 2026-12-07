@@ -1,10 +1,7 @@
 {
   "timezone": "Asia/Shanghai",
   "projects": [
-    {
-      "url": "https://github.com/veggiemonk/awesome-docker/blob/master/README.md",
-      "cron": "0 3 3 * *"
-    },
+
     {
       "url": "https://github.com/pelikhan/action-continuous-translation/blob/main/README.md",
       "cron": "0 3 10 * *"
