@@ -8,7 +8,7 @@
     {
       "url": "https://github.com/pelikhan/action-continuous-translation/blob/main/README.md",
       "cron": "0 3 10 * *"
-    },
+    }
 
   ]
 }
