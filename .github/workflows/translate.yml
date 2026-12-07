@@ -49,6 +49,11 @@ jobs:
       - name: Translate
         if: steps.due.outputs.has_due == 'true'
         uses: pelikhan/action-continuous-translation@v0
+        # GenAIScript 的 OpenAI 提供方只读取环境变量 OPENAI_API_KEY / OPENAI_API_BASE，
+        # 不读取 Action 输入自动生成的 INPUT_OPENAI_API_KEY，所以这里必须再以环境变量传一次
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_API_BASE: ${{ vars.OPENAI_API_BASE }}
         with:
           files: ${{ steps.due.outputs.files }}
           lang: ${{ env.TARGET_LANG }}
