@@ -1,0 +1,4 @@
+# 注意：不要在这里忽略 .genaiscript/cache，缓存需要提交进仓库
+node_modules/
+__pycache__/
+*.pyc

@@ -1,0 +1,17 @@
+{
+  "timezone": "Asia/Shanghai",
+  "projects": [
+    {
+      "url": "https://github.com/veggiemonk/awesome-docker/blob/master/README.md",
+      "cron": "0 3 3 * *"
+    },
+    {
+      "url": "https://github.com/docker/compose/blob/main/README.md",
+      "cron": "0 3 10 * *"
+    },
+    {
+      "url": "https://github.com/coollabsio/coolify/blob/main/README.md",
+      "cron": "0 3 17 * *"
+    }
+  ]
+}
