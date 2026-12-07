@@ -1,0 +1,82 @@
+name: Translate
+
+# 只负责翻译：每天检查一次，翻译“本月到期且本月尚未翻译”的项目。
+# 每天 19:30 UTC = 北京时间 03:30。
+# 每天检查而不是只在到期当天执行，是为了在定时任务延迟或丢失时自动补上。
+on:
+  schedule:
+    - cron: "30 19 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "强制翻译（忽略到期日期和本月记录，不写入记录）"
+        type: boolean
+        default: false
+      only:
+        description: "只翻译指定项目，填 key，多个用逗号分隔（可留空）"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  models: read
+
+# 与 sync.yml 共用同一个并发组：排队执行，不取消正在运行的任务
+concurrency:
+  group: translation-repo
+  cancel-in-progress: false
+
+env:
+  TARGET_LANG: zh-CN
+  TRANSLATIONS_DIR: translations
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select due projects
+        id: due
+        env:
+          FORCE: ${{ inputs.force }}
+          ONLY: ${{ inputs.only }}
+        run: python3 scripts/select_due.py
+
+      - name: Translate
+        if: steps.due.outputs.has_due == 'true'
+        uses: pelikhan/action-continuous-translation@v0
+        with:
+          files: ${{ steps.due.outputs.files }}
+          lang: ${{ env.TARGET_LANG }}
+          source: en
+          instructions_file: translation-instructions.md
+          glossary_file: glossary.md
+          translations_dir: ${{ env.TRANSLATIONS_DIR }}
+          filename_template: "{{basename}}.{{lang}}{{extname}}"
+          max_translation_tokens: 8000
+          max_validation_tokens: 2000
+          openai_api_key: ${{ secrets.OPENAI_API_KEY }}
+          openai_api_base: ${{ vars.OPENAI_API_BASE }}
+          model_alias: ${{ vars.MODEL_ALIAS }}
+
+      - name: Verify translated files exist
+        if: steps.due.outputs.has_due == 'true'
+        env:
+          KEYS: ${{ steps.due.outputs.keys }}
+        run: python3 scripts/verify_outputs.py
+
+      - name: Record this month as done
+        if: steps.due.outputs.has_due == 'true'
+        env:
+          KEYS: ${{ steps.due.outputs.keys }}
+          MONTH: ${{ steps.due.outputs.month }}
+          FORCE: ${{ inputs.force }}
+        run: python3 scripts/mark_done.py
+
+      - name: Commit translations and cache
+        if: steps.due.outputs.has_due == 'true'
+        run: >
+          bash scripts/commit_push.sh "chore: update translations"
+          translations .genaiscript/cache translation-log.json sources
