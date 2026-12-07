@@ -13,7 +13,7 @@ from common import ROOT, load_config
 def main() -> int:
     keys = [k for k in os.environ.get("KEYS", "").split(",") if k]
     out_dir = os.environ.get("TRANSLATIONS_DIR", "translations")
-    lang = os.environ.get("TARGET_LANG", "zh-CN")
+    lang = os.environ.get("TARGET_LANG", "zh").lower()  # Action 会把语言码转成小写
     _, projects = load_config()
     by_key = {p.key: p for p in projects}
 
@@ -33,7 +33,9 @@ def main() -> int:
             if ".git" in path.parts:
                 continue
             print("  -", path.relative_to(ROOT))
-        print("\n请对照上面的实际路径，调整 translate.yml 中的 filename_template / translations_dir。")
+        print("\n如果上面没有任何译文文件：看 Translate 步骤日志汇总表里的 validated 列。")
+        print("validated=false 表示 AI 裁判判定译文不合格，Action 不会写文件；翻译缓存已提交，重新运行一次即可直接写出译文。")
+        print("如果译文出现在了别的位置，请调整 translate.yml 中的 filename_template。")
         return 1
     return 0
 
