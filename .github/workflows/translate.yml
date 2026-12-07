@@ -1,6 +1,7 @@
 name: Translate
 
-# 只负责翻译：每天检查一次，翻译“本月到期且本月尚未翻译”的项目。
+# 只负责翻译：每天检查一次，找出“本月到期且本月尚未翻译”的项目，
+# 然后每个项目单独调用一次翻译 Action（独立缓存目录、独立提交、一个失败不影响其他项目）。
 # 每天 19:30 UTC = 北京时间 03:30。
 # 每天检查而不是只在到期当天执行，是为了在定时任务延迟或丢失时自动补上。
 on:
@@ -18,24 +19,33 @@ on:
         default: ""
 
 permissions:
-  contents: write
-  models: read
+  contents: write   # 提交译文、缓存和记录；使用自己的模型，不需要 models: read
 
 # 与 sync.yml 共用同一个并发组：排队执行，不取消正在运行的任务
 concurrency:
   group: translation-repo
   cancel-in-progress: false
 
+# 这里只放不敏感的配置。密钥、接口地址、模型名都在仓库 Secrets 里，不写进代码：
+#   OPENAI_API_KEY   你的模型密钥
+#   OPENAI_API_BASE  你的模型接口地址（OpenAI 兼容，例如 https://xxx/v1）
+#   OPENAI_MODEL     模型名（不带 openai: 前缀，例如 qwen3.7-plus）
 env:
   TARGET_LANG: zh
+  # 译文（.md）输出目录
   TRANSLATIONS_DIR: translations
-  # 你自己的模型：openai: 前缀表示走 OpenAI 兼容接口（使用 OPENAI_API_BASE 和 OPENAI_API_KEY）
-  MODEL: openai:qwen3.7-plus
+  # Action 内部文件的根目录；每个项目在其下有自己的子目录，存放 <lang>.json（翻译缓存）和 usage.jsonl（用量记录）
+  CACHE_DIR: translation-cache
 
 jobs:
-  translate:
+  # ---------- 第一步：找出今天要翻译的项目 ----------
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 10
+    outputs:
+      has_due: ${{ steps.due.outputs.has_due }}
+      matrix: ${{ steps.due.outputs.matrix }}
+      month: ${{ steps.due.outputs.month }}
     steps:
       - uses: actions/checkout@v4
 
@@ -46,55 +56,102 @@ jobs:
           ONLY: ${{ inputs.only }}
         run: python3 scripts/select_due.py
 
+  # ---------- 第二步：逐个项目翻译（一次一个，按顺序） ----------
+  translate:
+    name: translate ${{ matrix.key }}
+    needs: plan
+    if: needs.plan.outputs.has_due == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false      # 一个项目失败，不影响其他项目
+      max-parallel: 1       # 一次只跑一个，避免同时推送冲突，也避免同时消耗模型额度
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      # 检出分支最新提交（而不是触发时的提交），这样能拿到前一个项目刚提交的内容
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      # 第一遍：翻译 + 内置校验。
+      # 校验由 Action 内置的 AI 裁判完成，不合格时不会写出译文，但翻译缓存会先保存。
       - name: Translate
-        if: steps.due.outputs.has_due == 'true'
+        id: pass1
+        continue-on-error: true
         uses: pelikhan/action-continuous-translation@v0
-        # GenAIScript 的 OpenAI 提供方只读取环境变量 OPENAI_API_KEY / OPENAI_API_BASE，
-        # 不读取 Action 输入自动生成的 INPUT_OPENAI_API_KEY，所以这里必须再以环境变量传一次
+        # GenAIScript 的 OpenAI 提供方只读环境变量，不读 Action 输入生成的 INPUT_*，所以必须以 env 传入
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_API_BASE: ${{ vars.OPENAI_API_BASE }}
+          OPENAI_API_BASE: ${{ secrets.OPENAI_API_BASE }}
         with:
-          files: ${{ steps.due.outputs.files }}
+          files: ${{ matrix.file }}
           lang: ${{ env.TARGET_LANG }}
           source: en
           instructions_file: translation-instructions.md
           glossary_file: glossary.md
-          translations_dir: ${{ env.TRANSLATIONS_DIR }}
-          # 译文的最终路径完全由这个模板决定；translations_dir 只用来存放 <lang>.json 翻译缓存
+          # 只决定 <lang>.json 和 usage.jsonl 的位置：每个项目一个独立目录
+          translations_dir: ${{ env.CACHE_DIR }}/${{ matrix.key }}
+          # 译文的最终路径完全由这个模板决定
           filename_template: "${{ env.TRANSLATIONS_DIR }}/{{basename}}.{{lang}}{{extname}}"
           max_translation_tokens: 8000
           max_validation_tokens: 2000
           openai_api_key: ${{ secrets.OPENAI_API_KEY }}
-          openai_api_base: ${{ vars.OPENAI_API_BASE }}
-          # 别名键名必须带目标语言（官方 Models 文档写法），翻译和校验两行都要写
+          openai_api_base: ${{ secrets.OPENAI_API_BASE }}
+          # 别名键名必须带目标语言；翻译和校验两行都要写
           model_alias: |
-            translation_${{ env.TARGET_LANG }}: ${{ env.MODEL }}
-            validation_${{ env.TARGET_LANG }}: ${{ env.MODEL }}
+            translation_${{ env.TARGET_LANG }}: openai:${{ secrets.OPENAI_MODEL }}
+            validation_${{ env.TARGET_LANG }}: openai:${{ secrets.OPENAI_MODEL }}
 
-      # 先提交：即使裁判判定“不合格”没有写出译文，translations/<lang>.json 里的翻译缓存也要保存。
-      # 下次运行时全部命中缓存，Action 会跳过校验并直接写出译文，不会重复花费模型额度。
-      - name: Commit translations and cache
-        if: steps.due.outputs.has_due == 'true'
-        run: >
-          bash scripts/commit_push.sh "chore: update translations"
-          translations .genaiscript/cache sources
-
-      - name: Verify translated files exist
-        if: steps.due.outputs.has_due == 'true'
+      - name: Check whether the translation file was written
+        id: check1
+        if: ${{ !cancelled() }}
         env:
-          KEYS: ${{ steps.due.outputs.keys }}
+          KEYS: ${{ matrix.key }}
+        run: python3 scripts/verify_outputs.py --soft
+
+      # 第二遍：仅当第一遍没有写出译文时执行（常见于大文件被裁判判为不合格）。
+      # 此时翻译缓存已在工作区，全部命中缓存，Action 会跳过校验并直接写出译文，几乎不花额度。
+      - name: Translate (finish from cache)
+        if: steps.check1.outputs.missing == 'true'
+        uses: pelikhan/action-continuous-translation@v0
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_API_BASE: ${{ secrets.OPENAI_API_BASE }}
+        with:
+          files: ${{ matrix.file }}
+          lang: ${{ env.TARGET_LANG }}
+          source: en
+          instructions_file: translation-instructions.md
+          glossary_file: glossary.md
+          translations_dir: ${{ env.CACHE_DIR }}/${{ matrix.key }}
+          filename_template: "${{ env.TRANSLATIONS_DIR }}/{{basename}}.{{lang}}{{extname}}"
+          max_translation_tokens: 8000
+          max_validation_tokens: 2000
+          openai_api_key: ${{ secrets.OPENAI_API_KEY }}
+          openai_api_base: ${{ secrets.OPENAI_API_BASE }}
+          model_alias: |
+            translation_${{ env.TARGET_LANG }}: openai:${{ secrets.OPENAI_MODEL }}
+            validation_${{ env.TARGET_LANG }}: openai:${{ secrets.OPENAI_MODEL }}
+
+      # 无论成功与否都先提交：失败时也要保存已经翻译好的缓存，下次不重复花额度
+      - name: Commit translations and cache
+        if: ${{ !cancelled() }}
+        run: |
+          bash scripts/commit_push.sh "chore: update translations (${{ matrix.key }})" translations translation-cache sources
+
+      - name: Verify translated file exists
+        if: ${{ !cancelled() }}
+        env:
+          KEYS: ${{ matrix.key }}
         run: python3 scripts/verify_outputs.py
 
       - name: Record this month as done
-        if: steps.due.outputs.has_due == 'true'
         env:
-          KEYS: ${{ steps.due.outputs.keys }}
-          MONTH: ${{ steps.due.outputs.month }}
+          KEYS: ${{ matrix.key }}
+          MONTH: ${{ needs.plan.outputs.month }}
           FORCE: ${{ inputs.force }}
         run: python3 scripts/mark_done.py
 
       - name: Commit translation log
-        if: steps.due.outputs.has_due == 'true'
         run: |
-          bash scripts/commit_push.sh "chore: update translation log" translation-log.json
+          bash scripts/commit_push.sh "chore: update translation log (${{ matrix.key }})" translation-log.json
