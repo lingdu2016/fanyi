@@ -27,7 +27,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TARGET_LANG: zh-CN
+  TARGET_LANG: zh
   TRANSLATIONS_DIR: translations
 
 jobs:
