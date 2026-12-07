@@ -1,0 +1,39 @@
+name: Sync Sources
+
+# 只负责同步原文件，不调用模型、不翻译。
+# 每月 1 日 02:00（Asia/Shanghai）执行。
+# GitHub 的 cron 使用 UTC：北京时间 1 日 02:00 = 上月最后一天 18:00 UTC，
+# 所以在每月 28–31 日 18:00 UTC 触发，由脚本判断“北京时间是否已是 1 日”。
+on:
+  schedule:
+    - cron: "0 18 28-31 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 与 translate.yml 共用同一个并发组：排队执行，不取消正在运行的任务
+concurrency:
+  group: translation-repo
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download source files
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 scripts/sync_sources.py --only-on-first-day
+          else
+            python3 scripts/sync_sources.py
+          fi
+
+      # 即使部分项目下载失败，也提交已成功更新的文件
+      - name: Commit changes
+        if: always()
+        run: |
+          bash scripts/commit_push.sh "chore: sync source files" sources
