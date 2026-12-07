@@ -61,7 +61,8 @@ jobs:
           instructions_file: translation-instructions.md
           glossary_file: glossary.md
           translations_dir: ${{ env.TRANSLATIONS_DIR }}
-          filename_template: "{{basename}}.{{lang}}{{extname}}"
+          # 译文的最终路径完全由这个模板决定；translations_dir 只用来存放 <lang>.json 翻译缓存
+          filename_template: "${{ env.TRANSLATIONS_DIR }}/{{basename}}.{{lang}}{{extname}}"
           max_translation_tokens: 8000
           max_validation_tokens: 2000
           openai_api_key: ${{ secrets.OPENAI_API_KEY }}
@@ -70,6 +71,14 @@ jobs:
           model_alias: |
             translation_${{ env.TARGET_LANG }}: ${{ env.MODEL }}
             validation_${{ env.TARGET_LANG }}: ${{ env.MODEL }}
+
+      # 先提交：即使裁判判定“不合格”没有写出译文，translations/<lang>.json 里的翻译缓存也要保存。
+      # 下次运行时全部命中缓存，Action 会跳过校验并直接写出译文，不会重复花费模型额度。
+      - name: Commit translations and cache
+        if: steps.due.outputs.has_due == 'true'
+        run: >
+          bash scripts/commit_push.sh "chore: update translations"
+          translations .genaiscript/cache sources
 
       - name: Verify translated files exist
         if: steps.due.outputs.has_due == 'true'
@@ -85,8 +94,7 @@ jobs:
           FORCE: ${{ inputs.force }}
         run: python3 scripts/mark_done.py
 
-      - name: Commit translations and cache
+      - name: Commit translation log
         if: steps.due.outputs.has_due == 'true'
-        run: >
-          bash scripts/commit_push.sh "chore: update translations"
-          translations .genaiscript/cache translation-log.json sources
+        run: |
+          bash scripts/commit_push.sh "chore: update translation log" translation-log.json
