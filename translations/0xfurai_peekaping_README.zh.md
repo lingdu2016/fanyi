@@ -2,7 +2,7 @@
 
 <img src="apps/landing/public/logo-mascot.png" alt="Peekaping mascot" width="120" height="120" />
 
-# Peekaping
+# <a id="peekaping"></a>Peekaping
 
 **开源、自托管的运行状态监控工具。基于 Go 和 React 构建的现代化、API 优先的 Uptime Kuma 替代方案。**
 
@@ -25,7 +25,7 @@ Peekaping 可以监控网站、API、数据库和消息队列，在服务发生�
 > [!WARNING]
 > **Peekaping 目前处于 Beta 阶段。** 项目仍在积极开发中，部分功能可能会发生变化。请先在非生产环境中试用。如果发现问题，请及时[提交问题反馈](https://github.com/0xfurai/peekaping/issues)：你的反馈将帮助 Peekaping 达到生产环境可用的标准。
 
-## 快速开始（Docker + SQLite）
+## <a id="quick-start-docker--sqlite"></a>快速开始（Docker + SQLite）
 
 ```bash
 docker run -d --restart=always \
@@ -50,9 +50,9 @@ docker run -d --restart=always \
 
 更倾向于使用托管主机？[![在 RepoCloud 上部署](https://d16t0pc4846x52.cloudfront.net/deploylobe.svg)](https://repocloud.io/details/peekaping/) [![在 Elestio 上部署](https://elest.io/images/logos/deploy-to-elestio-btn.svg)](https://dash.elest.io/deploy?soft=Peekaping\&id=554)
 
-## 功能特性
+## <a id="features"></a>功能特性
 
-### 监控项
+### <a id="monitors"></a>监控项
 
 | 类别      | 监控项                                                         |
 | ------- | ----------------------------------------------------------- |
@@ -61,7 +61,7 @@ docker run -d --restart=always \
 | 数据库与缓存  | PostgreSQL、MySQL/MariaDB、Microsoft SQL Server、MongoDB、Redis |
 | 消息与流处理  | MQTT Broker、RabbitMQ、Kafka Producer                         |
 
-### 告警渠道
+### <a id="alert-channels"></a>告警渠道
 
 | 类别               | 渠道                                                                                                              |
 | ---------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -70,7 +70,7 @@ docker run -d --restart=always \
 | 电子邮件、短信与 Webhook | 电子邮件（SMTP）、SendGrid、Twilio、Webhook                                                                              |
 | 推送通知             | ntfy、Gotify、Pushover、Pushbullet                                                                                 |
 
-### 其他功能
+### <a id="everything-else"></a>其他功能
 
 * **状态页面**：支持公开或私有访问，可使用你自己的域名
 * **SVG 状态徽章**：可用于 README 和仪表板
@@ -81,7 +81,7 @@ docker run -d --restart=always \
 * **代理**和**标签**，用于组织和管理监控项
 * 社区维护的 **[Terraform Provider](https://registry.terraform.io/providers/tafaust/peekaping/latest)**
 
-## 为什么选择 Peekaping
+## <a id="why-peekaping"></a>为什么选择 Peekaping
 
 Peekaping 源于我们使用 [Uptime Kuma](https://github.com/louislam/uptime-kuma) 的经验。我们尊重这个项目，也感谢它为社区所做的贡献。与此同时，我们希望解决团队在扩展 Uptime Kuma，以及将监控集成到 DevOps 流程中时遇到的局限性。
 
@@ -91,9 +91,9 @@ Peekaping 源于我们使用 [Uptime Kuma](https://github.com/louislam/uptime-ku
 * **易于扩展。** 模块化服务端可以在不修改核心代码的情况下添加新的监控类型和通知渠道。
 * **存储方式由你选择。** 入门使用 SQLite，生产环境使用 PostgreSQL。
 
-## 路线图
+## <a id="roadmap"></a>路线图
 
-### 通用功能
+### <a id="general"></a>通用功能
 
 * [ ] 事件管理
 * [ ] Uptime Kuma 迁移工具
@@ -102,14 +102,14 @@ Peekaping 源于我们使用 [Uptime Kuma](https://github.com/louislam/uptime-ku
 * [ ] 主页小组件支持（开发中）
 * [ ] 类似 Gatus 的条件配置
 
-### 监控项
+### <a id="monitors-1"></a>监控项
 
 * [ ] HTTP(S) 关键词和 JSON 查询
 * [ ] Steam
 * [ ] GameDig
 * [ ] Playwright
 
-### 通知渠道
+### <a id="notification-channels"></a>通知渠道
 
 * [ ] WhatsApp（Whapi）
 * [ ] CallMeBot（WhatsApp、Telegram Call、Facebook Messenger）
@@ -120,7 +120,7 @@ Peekaping 源于我们使用 [Uptime Kuma](https://github.com/louislam/uptime-ku
 
 ![Repobeats 分析数据](https://repobeats.axiom.co/api/embed/747c845fe0118082b51a1ab2fc6f8a4edd73c016.svg "Repobeats analytics image")
 
-## 参与贡献
+## <a id="contributing"></a>参与贡献
 
 欢迎参与项目贡献！请按照以下步骤操作：
 
@@ -131,7 +131,7 @@ Peekaping 源于我们使用 [Uptime Kuma](https://github.com/louislam/uptime-ku
 5. 根据需要添加测试
 6. 提交 Pull Request
 
-## 社区与支持
+## <a id="community-and-support"></a>社区与支持
 
 * **Bug 反馈与功能请求：** [GitHub Issues](https://github.com/0xfurai/peekaping/issues)
 * **交流社区：** [Discord](https://discord.gg/Xuv8b5AhPF)
@@ -139,11 +139,11 @@ Peekaping 源于我们使用 [Uptime Kuma](https://github.com/louislam/uptime-ku
 
 [![在 X 上关注 @0xfurai](https://img.shields.io/twitter/follow/0xfurai?label=Follow\&style=social)](https://x.com/0xfurai)
 
-## 许可证
+## <a id="license"></a>许可证
 
 本项目采用 MIT License 授权。详情请参阅 [LICENSE](LICENSE) 文件。
 
-## 致谢
+## <a id="acknowledgments"></a>致谢
 
 * 灵感来自 [Uptime Kuma](https://github.com/louislam/uptime-kuma)
 * 基于优秀的开源技术构建
@@ -151,15 +151,15 @@ Peekaping 源于我们使用 [Uptime Kuma](https://github.com/louislam/uptime-ku
 
 ***
 
-## 如何选择 Uptime Kuma 的替代方案
+## <a id="choosing-an-uptime-kuma-alternative"></a>如何选择 Uptime Kuma 的替代方案
 
-### 需要关注的要点
+### <a id="what-to-look-for"></a>需要关注的要点
 
 首先关注技术栈和架构。使用编译型语言（Go、Rust）构建的工具运行速度更快，资源占用也更少。API 优先的设计对于自动化和 CI/CD 集成至关重要。
 
 确保工具支持你需要监控的协议（HTTP/HTTPS、TCP、数据库、Docker、gRPC）以及团队使用的通知渠道。此外，灵活的存储方案（SQLite 或 PostgreSQL）、安全功能（双因素登录、API 密钥）、可扩展的模块化架构，以及活跃的社区和完善的文档也同样重要。
 
-### 如何选择
+### <a id="how-to-choose"></a>如何选择
 
 首先确定部署方式。自托管工具让你能够完全掌控数据，并支持深度定制，但需要自行运行和维护。云服务部署快捷，能够自动更新，但定制能力有限，而且需要按月付费。
 

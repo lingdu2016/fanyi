@@ -100,5 +100,7 @@
   "How to choose": "如何选择",
   "Decide how you'll deploy it. Self-hosted tools give you full control over your d.BB5A4D86B54578D4CB6C": "首先确定部署方式。自托管工具让你能够完全掌控数据，并支持深度定制，但需要自行运行和维护。云服务部署快捷，能够自动更新，但定制能力有限，而且需要按月付费。",
   "Then test it in practice: deploy it, create real monitors of different types, si.55DEAC9962817375D02D": "接下来进行实际测试：部署工具，创建不同类型的真实监控任务，模拟故障并观察检测速度。检查高负载下的资源占用情况、API 集成的难易程度，以及界面的易用性。当团队需要高性能、API 优先的架构且不希望被供应商锁定时，Peekaping 是一个合适的选择。",
-  "Made with 💜 by the Peekaping team": "由 Peekaping 团队倾情打造 💜"
+  "Made with 💜 by the Peekaping team": "由 Peekaping 团队倾情打造 💜",
+  "[Website](https://peekaping.com) · [Docs](https://docs.peekaping.com) · [Discord.54C7700DE9571E8F3FBB": "[网站](https://peekaping.com) · [文档](https://docs.peekaping.com) · [Discord](https://discord.gg/Xuv8b5AhPF)",
+  "This project is licensed under the MIT License. See the [LICENSE](https://github.D9DB35C3CD1D2FABFEBA": "本项目采用 MIT License 授权。详情请参阅 [LICENSE](https://github.com/0xfurai/peekaping/blob/main/LICENSE) 文件。"
 }
