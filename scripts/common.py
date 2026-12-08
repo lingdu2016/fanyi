@@ -26,6 +26,10 @@ class Project:
     raw_url: str
     key: str        # 例如 veggiemonk_awesome-docker_README
     filename: str   # 例如 veggiemonk_awesome-docker_README.md
+    owner: str      # 原仓库所有者
+    repo: str       # 原仓库名
+    ref: str        # 分支（单段，如 main、master）
+    path: str       # 文件在原仓库中的路径，如 docs/README.md
 
     @property
     def source_path(self) -> str:
@@ -67,6 +71,10 @@ def parse_project(item: dict) -> Project:
         raw_url=f"https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{path}",
         key=key,
         filename=f"{key}{suffix}",
+        owner=owner,
+        repo=repo,
+        ref=ref,
+        path=path,
     )
 
 
