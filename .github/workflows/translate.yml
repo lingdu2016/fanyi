@@ -98,6 +98,12 @@ jobs:
           done
           exit ${missing}
 
+      # 记录翻译开始的时间。后面靠它区分“本次新写出的译文”和“上一版遗留的旧译文”：
+      # Action 校验不合格或被限流时不会写文件，此时仓库里的旧文件还在，只检查“文件存在”会误判成功
+      - name: Record run start time
+        id: clock
+        run: echo "since=$(date +%s)" >> "$GITHUB_OUTPUT"
+
       # 最多三次尝试。每次都是同一个 Action：
       #  - 校验不合格时，翻译缓存已保存，下一次全部命中缓存，会跳过校验并直接写出译文；
       #  - 被限流（429）中断时，已完成的分块在 .genaiscript/cache 里，下一次从断点继续，不重复花额度。
@@ -133,6 +139,7 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           KEYS: ${{ matrix.key }}
+          SINCE: ${{ steps.clock.outputs.since }}
         run: python3 scripts/verify_outputs.py --soft
 
       - name: Wait before attempt 2 (rate limits)
@@ -174,6 +181,7 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           KEYS: ${{ matrix.key }}
+          SINCE: ${{ steps.clock.outputs.since }}
         run: python3 scripts/verify_outputs.py --soft
 
       - name: Wait before attempt 3 (rate limits)
@@ -215,6 +223,7 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           KEYS: ${{ matrix.key }}
+          SINCE: ${{ steps.clock.outputs.since }}
         run: python3 scripts/verify_outputs.py --soft
 
       # Docker 类 Action 以 root 身份写文件，这里把所有权还给 runner 用户，后面的脚本才能修改和清理
@@ -225,7 +234,7 @@ jobs:
       # 译文后处理（确定性脚本，不调用模型）：按原文标题补英文锚点，修复目录和“返回顶部”跳转；
       # 同时做结构审计和目录链接审计，问题以警告形式显示在运行摘要里，不会让工作流失败
       - name: Add heading anchors and audit
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.final.outputs.missing != 'true' }}
         env:
           KEYS: ${{ matrix.key }}
         run: python3 scripts/fix_translation.py
@@ -245,6 +254,7 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           KEYS: ${{ matrix.key }}
+          SINCE: ${{ steps.clock.outputs.since }}
         run: python3 scripts/verify_outputs.py
 
       - name: Record this month as done
