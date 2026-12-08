@@ -1,11 +1,17 @@
 {
   "timezone": "Asia/Shanghai",
   "projects": [
-
     {
       "url": "https://github.com/pelikhan/action-continuous-translation/blob/main/README.md",
-      "cron": "0 3 10 * *"
+      "cron": "0 3 3 * *"
+    },
+    {
+      "url": "https://github.com/awesome-selfhosted/awesome-selfhosted/blob/master/README.md",
+      "cron": "0 3 5 * *"
+    },
+    {
+      "url": "https://github.com/0xfurai/peekaping/blob/main/README.md",
+      "cron": "0 3 7 * *"
     }
-
   ]
 }
