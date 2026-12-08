@@ -1,7 +1,7 @@
 name: Translate
 
 # 只负责翻译：每天检查一次，找出“本月到期且本月尚未翻译”的项目，
-# 然后每个项目单独调用一次翻译 Action（独立缓存目录、独立提交、一个失败不影响其他项目）。
+# 然后每个项目单独调用翻译 Action（独立缓存目录、独立提交、一个失败不影响其他项目）。
 # 每天 19:30 UTC = 北京时间 03:30。
 # 每天检查而不是只在到期当天执行，是为了在定时任务延迟或丢失时自动补上。
 on:
@@ -29,13 +29,22 @@ concurrency:
 # 这里只放不敏感的配置。密钥、接口地址、模型名都在仓库 Secrets 里，不写进代码：
 #   OPENAI_API_KEY   你的模型密钥
 #   OPENAI_API_BASE  你的模型接口地址（OpenAI 兼容，例如 https://xxx/v1）
-#   OPENAI_MODEL     模型名（不带 openai: 前缀，例如 qwen3.7-plus）
+#   OPENAI_MODEL     模型名（不带 openai: 前缀）
 env:
   TARGET_LANG: zh
   # 译文（.md）输出目录
   TRANSLATIONS_DIR: translations
   # Action 内部文件的根目录；每个项目在其下有自己的子目录，存放 <lang>.json（翻译缓存）和 usage.jsonl（用量记录）
   CACHE_DIR: translation-cache
+  # 单次模型调用的 token 预算，直接决定分块大小和调用次数：
+  #   翻译每块 ≈ (MAX_TRANSLATION_TOKENS − 术语表 − 规则 − 200) / 3
+  #   校验每块 ≈ (MAX_VALIDATION_TOKENS − 400) / 2
+  # 数值越大，调用次数越少（超大文件最明显），但单次更慢、更占上下文；遇到截断或限流就调小。
+  MAX_TRANSLATION_TOKENS: "16000"
+  MAX_VALIDATION_TOKENS: "8000"
+  # 译文没写出来时，补跑之前等待的秒数（应对接口限流）
+  RETRY_WAIT_1: "60"
+  RETRY_WAIT_2: "300"
 
 jobs:
   # ---------- 第一步：找出今天要翻译的项目 ----------
@@ -62,7 +71,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.has_due == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     strategy:
       fail-fast: false      # 一个项目失败，不影响其他项目
       max-parallel: 1       # 一次只跑一个，避免同时推送冲突，也避免同时消耗模型额度
@@ -73,9 +82,26 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
 
-      # 第一遍：翻译 + 内置校验。
-      # 校验由 Action 内置的 AI 裁判完成，不合格时不会写出译文，但翻译缓存会先保存。
-      - name: Translate
+      # 只检查是否为空，绝不输出内容。缺少 Secret 时直接给出明确报错，而不是让翻译静默失败
+      - name: Check model secrets are set
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_API_BASE: ${{ secrets.OPENAI_API_BASE }}
+          OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
+        run: |
+          missing=0
+          for name in OPENAI_API_KEY OPENAI_API_BASE OPENAI_MODEL; do
+            if [ -z "${!name}" ]; then
+              echo "::error::缺少 Secret ${name}：请在 Settings → Secrets and variables → Actions → Secrets 标签页创建（不是 Variables）"
+              missing=1
+            fi
+          done
+          exit ${missing}
+
+      # 最多三次尝试。每次都是同一个 Action：
+      #  - 校验不合格时，翻译缓存已保存，下一次全部命中缓存，会跳过校验并直接写出译文；
+      #  - 被限流（429）中断时，已完成的分块在 .genaiscript/cache 里，下一次从断点继续，不重复花额度。
+      - name: Translate (attempt 1)
         id: pass1
         continue-on-error: true
         uses: pelikhan/action-continuous-translation@v0
@@ -93,8 +119,8 @@ jobs:
           translations_dir: ${{ env.CACHE_DIR }}/${{ matrix.key }}
           # 译文的最终路径完全由这个模板决定
           filename_template: "${{ env.TRANSLATIONS_DIR }}/{{basename}}.{{lang}}{{extname}}"
-          max_translation_tokens: 8000
-          max_validation_tokens: 2000
+          max_translation_tokens: ${{ env.MAX_TRANSLATION_TOKENS }}
+          max_validation_tokens: ${{ env.MAX_VALIDATION_TOKENS }}
           openai_api_key: ${{ secrets.OPENAI_API_KEY }}
           openai_api_base: ${{ secrets.OPENAI_API_BASE }}
           # 别名键名必须带目标语言；翻译和校验两行都要写
@@ -102,18 +128,25 @@ jobs:
             translation_${{ env.TARGET_LANG }}: openai:${{ secrets.OPENAI_MODEL }}
             validation_${{ env.TARGET_LANG }}: openai:${{ secrets.OPENAI_MODEL }}
 
-      - name: Check whether the translation file was written
+      - name: Check whether the translation file was written (1)
         id: check1
         if: ${{ !cancelled() }}
         env:
           KEYS: ${{ matrix.key }}
         run: python3 scripts/verify_outputs.py --soft
 
-      # 第二遍：仅当第一遍没有写出译文时执行（常见于大文件被裁判判为不合格）。
-      # 此时翻译缓存已在工作区，全部命中缓存，Action 会跳过校验并直接写出译文，几乎不花额度。
-      - name: Translate (finish from cache)
+      - name: Wait before attempt 2 (rate limits)
         if: steps.check1.outputs.missing == 'true'
+        run: |
+          echo "上一遍没有写出译文，等待 ${RETRY_WAIT_1} 秒后再试（给接口限流留出恢复时间）"
+          sleep "${RETRY_WAIT_1}"
+
+      - name: Translate (attempt 2)
+        id: pass2
+        if: steps.check1.outputs.missing == 'true'
+        continue-on-error: true
         uses: pelikhan/action-continuous-translation@v0
+        # GenAIScript 的 OpenAI 提供方只读环境变量，不读 Action 输入生成的 INPUT_*，所以必须以 env 传入
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_API_BASE: ${{ secrets.OPENAI_API_BASE }}
@@ -123,21 +156,90 @@ jobs:
           source: en
           instructions_file: translation-instructions.md
           glossary_file: glossary.md
+          # 只决定 <lang>.json 和 usage.jsonl 的位置：每个项目一个独立目录
           translations_dir: ${{ env.CACHE_DIR }}/${{ matrix.key }}
+          # 译文的最终路径完全由这个模板决定
           filename_template: "${{ env.TRANSLATIONS_DIR }}/{{basename}}.{{lang}}{{extname}}"
-          max_translation_tokens: 8000
-          max_validation_tokens: 2000
+          max_translation_tokens: ${{ env.MAX_TRANSLATION_TOKENS }}
+          max_validation_tokens: ${{ env.MAX_VALIDATION_TOKENS }}
           openai_api_key: ${{ secrets.OPENAI_API_KEY }}
           openai_api_base: ${{ secrets.OPENAI_API_BASE }}
+          # 别名键名必须带目标语言；翻译和校验两行都要写
           model_alias: |
             translation_${{ env.TARGET_LANG }}: openai:${{ secrets.OPENAI_MODEL }}
             validation_${{ env.TARGET_LANG }}: openai:${{ secrets.OPENAI_MODEL }}
+
+      - name: Check whether the translation file was written (2)
+        id: check2
+        if: ${{ !cancelled() }}
+        env:
+          KEYS: ${{ matrix.key }}
+        run: python3 scripts/verify_outputs.py --soft
+
+      - name: Wait before attempt 3 (rate limits)
+        if: steps.check2.outputs.missing == 'true'
+        run: |
+          echo "上一遍没有写出译文，等待 ${RETRY_WAIT_2} 秒后再试（给接口限流留出恢复时间）"
+          sleep "${RETRY_WAIT_2}"
+
+      - name: Translate (attempt 3)
+        id: pass3
+        if: steps.check2.outputs.missing == 'true'
+        continue-on-error: true
+        uses: pelikhan/action-continuous-translation@v0
+        # GenAIScript 的 OpenAI 提供方只读环境变量，不读 Action 输入生成的 INPUT_*，所以必须以 env 传入
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_API_BASE: ${{ secrets.OPENAI_API_BASE }}
+        with:
+          files: ${{ matrix.file }}
+          lang: ${{ env.TARGET_LANG }}
+          source: en
+          instructions_file: translation-instructions.md
+          glossary_file: glossary.md
+          # 只决定 <lang>.json 和 usage.jsonl 的位置：每个项目一个独立目录
+          translations_dir: ${{ env.CACHE_DIR }}/${{ matrix.key }}
+          # 译文的最终路径完全由这个模板决定
+          filename_template: "${{ env.TRANSLATIONS_DIR }}/{{basename}}.{{lang}}{{extname}}"
+          max_translation_tokens: ${{ env.MAX_TRANSLATION_TOKENS }}
+          max_validation_tokens: ${{ env.MAX_VALIDATION_TOKENS }}
+          openai_api_key: ${{ secrets.OPENAI_API_KEY }}
+          openai_api_base: ${{ secrets.OPENAI_API_BASE }}
+          # 别名键名必须带目标语言；翻译和校验两行都要写
+          model_alias: |
+            translation_${{ env.TARGET_LANG }}: openai:${{ secrets.OPENAI_MODEL }}
+            validation_${{ env.TARGET_LANG }}: openai:${{ secrets.OPENAI_MODEL }}
+
+      - name: Final check
+        id: final
+        if: ${{ !cancelled() }}
+        env:
+          KEYS: ${{ matrix.key }}
+        run: python3 scripts/verify_outputs.py --soft
+
+      # Docker 类 Action 以 root 身份写文件，这里把所有权还给 runner 用户，后面的脚本才能修改和清理
+      - name: Fix file ownership
+        if: ${{ !cancelled() }}
+        run: sudo chown -R "$(id -u):$(id -g)" "$GITHUB_WORKSPACE"
+
+      # 译文后处理（确定性脚本，不调用模型）：按原文标题补英文锚点，修复目录和“返回顶部”跳转；
+      # 同时做结构审计和目录链接审计，问题以警告形式显示在运行摘要里，不会让工作流失败
+      - name: Add heading anchors and audit
+        if: ${{ !cancelled() }}
+        env:
+          KEYS: ${{ matrix.key }}
+        run: python3 scripts/fix_translation.py
+
+      # 成功就清掉模型调用缓存（不需要留在仓库里）；没写出译文则保留并提交，明天从断点继续
+      - name: Prune model-call cache on success
+        if: ${{ !cancelled() && steps.final.outputs.missing != 'true' }}
+        run: rm -rf .genaiscript/cache
 
       # 无论成功与否都先提交：失败时也要保存已经翻译好的缓存，下次不重复花额度
       - name: Commit translations and cache
         if: ${{ !cancelled() }}
         run: |
-          bash scripts/commit_push.sh "chore: update translations (${{ matrix.key }})" translations translation-cache sources
+          bash scripts/commit_push.sh "chore: update translations (${{ matrix.key }})" translations translation-cache sources .genaiscript/cache
 
       - name: Verify translated file exists
         if: ${{ !cancelled() }}
