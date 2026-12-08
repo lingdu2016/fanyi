@@ -20,7 +20,7 @@
 
 - 📖 [**Documentation**](https://pelikhan.github.io/action-continuous-translation/) - Complete setup guide and API reference (translated by this action too - see [translation dashboard](https://pelikhan.github.io/action-continuous-translation/dashboard/))
 - ✍️ [**Blog Post**](https://microsoft.github.io/genaiscript/blog/continuous-translations/) - Deep dive into the technology
-- 🌐 **Translations**: [English](./README.md) | [Français](./README.fr.md) | [Español](./README.es.md) | [Portuguese (Brazil)](./README.pt-br.md) | [العربية](./README.ar.md)
+- 🌐 **Translations**: [English](https://github.com/pelikhan/action-continuous-translation/blob/main/README.md) | [Français](https://github.com/pelikhan/action-continuous-translation/blob/main/README.fr.md) | [Español](https://github.com/pelikhan/action-continuous-translation/blob/main/README.es.md) | [Portuguese (Brazil)](https://github.com/pelikhan/action-continuous-translation/blob/main/README.pt-br.md) | [العربية](https://github.com/pelikhan/action-continuous-translation/blob/main/README.ar.md)
 
 ## 🔧 How It Works
 
@@ -99,7 +99,7 @@ This action leverages [GenAIScript](https://microsoft.github.io/genaiscript/) to
 | ------------- | -------------------------------------------- | ------- |
 | `model_alias` | A YAML-like string of `alias: modelid` pairs |         |
 
-See the [Models](/action-continuous-translation/models/) documentation for more details.
+See the [Models](https://github.com/pelikhan/action-continuous-translation/tree/main/action-continuous-translation/models) documentation for more details.
 
 ## 📤 Outputs
 
