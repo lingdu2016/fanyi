@@ -1817,7 +1817,7 @@
 * [NextCloudPi](https://github.com/nextcloud/nextcloudpi) - 预装并预配置了 Nextcloud，提供文本和 Web 管理界面，以及自托管私有数据所需的全部工具。提供适用于 Raspberry Pi、Odroid、Rock64 和 Docker 的安装镜像，以及用于 Armbian/Debian 的 curl 安装程序。`GPL-2.0` `Shell/PHP`
 * [Nirvati](https://nirvati.org) - 通过便捷的 Web 界面，只需单击一次即可轻松启动常用应用。([Source Code](https://gitlab.com/nirvati-ug/nirvati/backend)) `AGPL-3.0` `Rust/K8S`
 * [OpenMediaVault](https://www.openmediavault.org/) - 基于 Debian Linux 的网络附加存储（NAS）解决方案。包含 SSH、(S)FTP、SMB/CIFS、DAAP 媒体服务器、RSync、BitTorrent 客户端等多种服务。([Source Code](https://github.com/openmediavault/openmediavault)) `GPL-3.0` `PHP`
-* [Sandstorm](https://sandstorm.io/) - 个人服务器，可让你在自己的硬件上轻松、安全地运行应用。([Demo](https://demo.sandstorm.io/), [Source Code](https://github.com/sandstorm-io/sandstorm)) `Apache-2.0` `C++/Shell`
+* [Sandstorm](https://sandstorm.io/) - 个人服务器，可让你轻松、安全地在自己的硬件上运行应用。([Demo](https://demo.sandstorm.io/), [Source Code](https://github.com/sandstorm-org/sandstorm)) `Apache-2.0` `C++/Shell`
 * [Self Host Blocks](https://github.com/ibizaman/selfhostblocks) `⚠` - 基于 NixOS 模块的模块化服务器管理方案，注重最佳实践。`AGPL-3.0` `Nix`
 * [StartOS](https://start9.com) - 基于浏览器的图形化操作系统（OS），让运行个人服务器像使用个人计算机一样简单。([Source Code](https://github.com/Start9Labs/start-technologies)) `MIT` `Rust`
 * [Syncloud](https://syncloud.org/) - 提供应用商店和自动更新功能的操作系统，支持 Nextcloud、Jellyfin、Bitwarden 和 Paperless 等应用，还提供 HTTPS、域名和无需公共 IP 即可使用的远程访问功能。([Source Code](https://github.com/syncloud/platform)) `GPL-3.0` `Go/Shell`
