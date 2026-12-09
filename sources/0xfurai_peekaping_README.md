@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/0xfurai/peekaping/main/apps/landing/public/logo-mascot.png" alt="Peekaping mascot" width="120" height="120" />
+<img src="apps/landing/public/logo-mascot.png" alt="Peekaping mascot" width="120" height="120" />
 
 # Peekaping
 
@@ -20,7 +20,7 @@
 
 Peekaping checks your websites, APIs, databases and message queues, alerts your team where it already talks when something goes down, and publishes status pages for your users. It runs on your own server, with your data in SQLite or PostgreSQL.
 
-![Peekaping monitor page with its status, heartbeat bar, uptime and response time chart](https://raw.githubusercontent.com/0xfurai/peekaping/main/pictures/monitor.png)
+![Peekaping monitor page with its status, heartbeat bar, uptime and response time chart](./pictures/monitor.png)
 
 > [!WARNING]
 > **Peekaping is in beta.** It's under active development and some features may change. Try it outside production first, and please [report the issues](https://github.com/0xfurai/peekaping/issues) you find: your feedback is what gets Peekaping to production-ready.
@@ -141,7 +141,7 @@ We welcome contributions! Please:
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](https://github.com/0xfurai/peekaping/blob/main/LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ## Acknowledgments
 
