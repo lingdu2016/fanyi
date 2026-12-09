@@ -239,12 +239,10 @@ jobs:
           KEYS: ${{ matrix.key }}
         run: python3 scripts/fix_translation.py
 
-      # 成功就清掉模型调用缓存（不需要留在仓库里）；没写出译文则保留并提交，明天从断点继续
-      - name: Prune model-call cache on success
-        if: ${{ !cancelled() && steps.final.outputs.missing != 'true' }}
-        run: rm -rf .genaiscript/cache
-
-      # 无论成功与否都先提交：失败时也要保存已经翻译好的缓存，下次不重复花额度
+      # 无论成功与否都先提交，并且一直保留 .genaiscript/cache：
+      #  - translation-cache/<项目>/zh.json：翻译缓存，决定哪些段落不用再翻译；
+      #  - .genaiscript/cache：模型调用缓存。校验（裁判）会把整篇文档重判一遍，没变化的块靠它直接复用，
+      #    省掉重复的校验请求；被限流中断时，已完成的分块也靠它从断点继续。
       - name: Commit translations and cache
         if: ${{ !cancelled() }}
         run: |
