@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="apps/landing/public/logo-mascot.png" alt="Peekaping mascot" width="120" height="120" />
+<img src="https://raw.githubusercontent.com/0xfurai/peekaping/main/apps/landing/public/logo-mascot.png" alt="Peekaping mascot" width="120" height="120" />
 
 # <a id="peekaping"></a>Peekaping
 
@@ -20,7 +20,7 @@
 
 Peekaping 可以监控网站、API、数据库和消息队列，在服务发生故障时，通过团队日常使用的通信渠道发送告警，并为用户提供状态页面。它运行在你自己的服务器上，数据存储在 SQLite 或 PostgreSQL 中。
 
-![Peekaping 监控页面，展示服务状态、心跳条、运行时间和响应时间图表](./pictures/monitor.png)
+![Peekaping 监控页面，展示服务状态、心跳条、运行时间和响应时间图表](https://raw.githubusercontent.com/0xfurai/peekaping/main/pictures/monitor.png)
 
 > [!WARNING]
 > **Peekaping 目前处于 Beta 阶段。** 项目仍在积极开发中，部分功能可能会发生变化。请先在非生产环境中试用。如果发现问题，请及时[提交问题反馈](https://github.com/0xfurai/peekaping/issues)：你的反馈将帮助 Peekaping 达到生产环境可用的标准。
@@ -141,7 +141,7 @@ Peekaping 源于我们使用 [Uptime Kuma](https://github.com/louislam/uptime-ku
 
 ## <a id="license"></a>许可证
 
-本项目采用 MIT License 授权。详情请参阅 [LICENSE](LICENSE) 文件。
+本项目采用 MIT License 授权。详情请参阅 [LICENSE](https://github.com/0xfurai/peekaping/blob/main/LICENSE) 文件。
 
 ## <a id="acknowledgments"></a>致谢
 
