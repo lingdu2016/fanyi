@@ -1,6 +1,6 @@
-# Awesome-Selfhosted
+# <a id="awesome-selfhosted"></a>Awesome-Selfhosted
 
-[![Awesome](_static/awesome.png)](https://github.com/sindresorhus/awesome) [![](https://github.com/awesome-selfhosted/awesome-selfhosted-data/actions/workflows/check-dead-links.yml/badge.svg)](https://github.com/awesome-selfhosted/awesome-selfhosted-data/issues/1) [![](https://github.com/awesome-selfhosted/awesome-selfhosted-data/actions/workflows/check-unmaintained-projects.yml/badge.svg)](https://github.com/awesome-selfhosted/awesome-selfhosted-data/issues/1) [![](https://img.shields.io/liberapay/goal/awesome-selfhosted.svg?logo=liberapay)](https://liberapay.com/awesome-selfhosted/)
+[![Awesome](https://raw.githubusercontent.com/awesome-selfhosted/awesome-selfhosted/master/_static/awesome.png)](https://github.com/sindresorhus/awesome) [![](https://github.com/awesome-selfhosted/awesome-selfhosted-data/actions/workflows/check-dead-links.yml/badge.svg)](https://github.com/awesome-selfhosted/awesome-selfhosted-data/issues/1) [![](https://github.com/awesome-selfhosted/awesome-selfhosted-data/actions/workflows/check-unmaintained-projects.yml/badge.svg)](https://github.com/awesome-selfhosted/awesome-selfhosted-data/issues/1) [![](https://img.shields.io/liberapay/goal/awesome-selfhosted.svg?logo=liberapay)](https://liberapay.com/awesome-selfhosted/)
 
 自托管是指在自己的服务器上托管和管理应用程序，而不是使用 [SaaSS](https://www.gnu.org/philosophy/who-does-that-server-really-serve.html) 提供商的服务。
 
@@ -12,7 +12,7 @@
 
 ***
 
-## 目录
+## <a id="table-of-contents"></a>目录
 
 * [软件](#software)
   * [分析](#analytics)
@@ -118,9 +118,9 @@
 
 ***
 
-## 软件
+## <a id="software"></a>软件
 
-### 分析
+### <a id="analytics"></a>分析
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -158,7 +158,7 @@
 * [Swetrix](https://swetrix.com/) - Web 分析工具，可跟踪网站流量、监控网站速度、分析用户会话和页面流转、查看用户行为路径等（可替代 Google Analytics）。([演示](https://swetrix.com/projects/STEzHcB1rALV), [源代码](https://github.com/Swetrix/selfhosting)) `AGPL-3.0` `Docker`
 * [Umami](https://umami.is/) - 简单、快速且注重隐私的分析工具（可替代 Google Analytics）。([演示](https://cloud.umami.is/share/LGazGOecbDtaIwDr), [源代码](https://github.com/umami-software/umami)) `MIT` `Nodejs/Docker`
 
-### 归档与数字保存（DP）
+### <a id="archiving-and-digital-preservation-dp"></a>归档与数字保存（DP）
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -183,7 +183,7 @@
 * [Wallabag](https://www.wallabag.org) - 原名 Poche 的 Web 应用程序，可保存文章以便稍后阅读，并提供更舒适的阅读体验。([Source Code](https://github.com/wallabag/wallabag)) `MIT` `PHP`
 * [Wayback](https://github.com/wabarc/wayback) - 用于将网页归档到 Internet Archive、archive.today、IPFS 和本地文件系统的工具集。 `GPL-3.0` `Go`
 
-### 自动化
+### <a id="automation"></a>自动化
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -219,7 +219,7 @@
 * [StackStorm](https://stackstorm.com) - StackStorm（又称面向运维的 IFTTT）是一款事件驱动的自动化工具，可用于自动故障修复、安全响应、故障排查、部署等场景。包含规则引擎、工作流、160 个集成包（提供 6000 多项操作）以及 ChatOps 功能。([Source Code](https://github.com/StackStorm/st2)) `Apache-2.0` `Python`
 * [µTask](https://github.com/ovh/utask) - 自动化引擎，用于对以 yaml 声明的业务流程进行建模和执行。 `BSD-3-Clause` `Go/Docker`
 
-### 备份
+### <a id="backup"></a>备份
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -229,7 +229,7 @@
 
 *Related: [归档与数字保存（DP）](#archiving-and-digital-preservation-dp)*
 
-### 博客平台
+### <a id="blogging-platforms"></a>博客平台
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -254,7 +254,7 @@
 * [Serendipity](https://docs.s9y.org/) - 使用 Smarty 模板引擎的 PHP 博客引擎，具有高度的可扩展性和可定制性（s9y）。([Source Code](https://github.com/s9y/serendipity)) `BSD-3-Clause` `PHP`
 * [WriteFreely](https://writefreely.org) - 用于搭建极简联邦式博客或整个社区的写作软件。([Source Code](https://github.com/writefreely/writefreely)) `AGPL-3.0` `Go`
 
-### 预订与日程安排
+### <a id="booking-and-scheduling"></a>预订与日程安排
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -272,7 +272,7 @@
 * [Rallly](https://rallly.co) - 创建投票，让参与者选择日期和时间（Doodle 的替代方案）。([Demo](https://app.rallly.co), [Source Code](https://github.com/lukevella/rallly)) `AGPL-3.0` `Nodejs/Docker`
 * [Seatsurfing](https://seatsurfing.app/) - 用于办公室工位、办公桌和会议室预订的 Web 应用。([Source Code](https://github.com/seatsurfing/seatsurfing)) `GPL-3.0` `Docker`
 
-### 书签与链接分享
+### <a id="bookmarks-and-link-sharing"></a>书签与链接分享
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -298,7 +298,7 @@
 * [Slash](https://github.com/yourselfhosted/slash) - 书签和链接分享平台。`GPL-3.0` `Docker`
 * [SyncMarks](https://codeberg.org/Offerel/SyncMarks-Webapp) - 同步和管理来自 Edge、Firefox 和 Chromium 的浏览器书签。([Clients](https://codeberg.org/Offerel/SyncMarks-Extension)) `AGPL-3.0` `PHP`
 
-### 日历与联系人
+### <a id="calendar--contacts"></a>日历与联系人
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -315,7 +315,7 @@
 * [SabreDAV](https://sabre.io/) - CardDAV、CalDAV 和 WebDAV 框架及服务器。([Source Code](https://github.com/sabre-io/dav)) `MIT` `PHP`
 * [Xandikos](https://github.com/jelmer/xandikos) - 基于 Git 仓库的 CardDAV 和 CalDAV 服务器，管理开销极低。`GPL-3.0` `Python/deb`
 
-### 通信 - 自定义通信系统
+### <a id="communication---custom-communication-systems"></a>通信 - 自定义通信系统
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -361,7 +361,7 @@
 * [WBO](https://github.com/lovasoa/whitebophir) - 在线白板，支持多人实时协作编辑图表、绘图和笔记。([Demo](https://wbo.ophir.dev/)) `AGPL-3.0` `Nodejs/Docker`
 * [Zulip](https://zulip.org) - 功能强大的群组聊天应用。([Source Code](https://github.com/zulip/zulip)) `Apache-2.0` `Python`
 
-### 通信 - 电子邮件 - 完整解决方案
+### <a id="communication---email---complete-solutions"></a>通信 - 电子邮件 - 完整解决方案
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -385,7 +385,7 @@
 * [Stalwart Mail Server](https://stalw.art) - 一体化邮件服务器，支持 JMAP、IMAP4 和 SMTP，并提供丰富的现代功能。([源代码](https://github.com/stalwartlabs/stalwart)) `AGPL-3.0` `Rust/Docker`
 * [wildduck](https://wildduck.email/) - 可扩展且不存在单点故障（SPOF）的 IMAP/POP3 邮件服务器。([源代码](https://github.com/zone-eu/wildduck)) `EUPL-1.2` `Nodejs/Docker`
 
-### 通信 - 电子邮件 - 邮件投递代理
+### <a id="communication---email---mail-delivery-agents"></a>通信 - 电子邮件 - 邮件投递代理
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -395,7 +395,7 @@
 * [DavMail](https://davmail.sourceforge.net/) `⚠` - POP/IMAP/SMTP/CalDAV/CardDAV/LDAP Exchange 网关，允许用户通过 Outlook Web Access，从互联网或防火墙后连接 Exchange 服务器，并使用任意邮件或日历客户端。([源代码](https://github.com/mguessan/davmail)) `GPL-2.0` `Java`
 * [Dovecot](https://www.dovecot.org/) - 主要以安全性为设计重点的 IMAP 和 POP3 服务器。([源代码](https://github.com/dovecot/core)) `MIT/LGPL-2.1` `C/deb`
 
-### 通信 - 电子邮件 - 邮件传输代理
+### <a id="communication---email---mail-transfer-agents"></a>通信 - 电子邮件 - 邮件传输代理
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -411,7 +411,7 @@
 * [Postfix](http://www.postfix.org/) - 快速、易于管理且安全的 Sendmail 替代品。`IPL-1.0` `C/deb`
 * [Sendmail](https://www.proofpoint.com/us/products/email-protection/open-source-email-solution) - 邮件传输代理（MTA）。`Sendmail` `C/deb`
 
-### 通信 - 电子邮件 - 邮件列表和新闻通讯
+### <a id="communication---email---mailing-lists-and-newsletters"></a>通信 - 电子邮件 - 邮件列表和新闻通讯
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -430,7 +430,7 @@
 * [Schleuder](https://schleuder.nadir.org/) - 支持 GPG 的邮件列表管理器，具备邮件重新发送功能。([源代码](https://0xacab.org/schleuder/schleuder/tree/master)) `GPL-3.0` `Ruby`
 * [Sympa](https://www.sympa.community/) - 邮件列表管理器。([源代码](https://github.com/sympa-community/sympa)) `GPL-2.0` `Perl`
 
-### 通信 - 电子邮件 - Webmail 客户端
+### <a id="communication---email---webmail-clients"></a>通信 - 电子邮件 - Webmail 客户端
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -441,7 +441,7 @@
 * [SnappyMail](https://github.com/the-djmaze/snappymail) - 简洁、现代、轻量且快速的 Web 邮件客户端（RainLoop 的分支）。`AGPL-3.0` `PHP`
 * [SquirrelMail](https://squirrelmail.org) - 另一款基于浏览器的 IMAP 客户端。([源代码](https://sourceforge.net/p/squirrelmail/code/HEAD/tree/)) `GPL-2.0` `PHP`
 
-### 通信 - IRC
+### <a id="communication---irc"></a>通信 - IRC
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -459,7 +459,7 @@
 * [Weechat](https://weechat.org/) - 快速、轻量且可扩展的聊天客户端。([源代码](https://github.com/weechat/weechat)) `GPL-3.0` `C/Docker/deb`
 * [ZNC](https://wiki.znc.in/ZNC) - 高级 IRC bouncer。([源代码](https://github.com/znc/znc)) `Apache-2.0` `C++/deb`
 
-### 通信 - SIP
+### <a id="communication---sip"></a>通信 - SIP
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -478,7 +478,7 @@
 * [Wazo](https://wazo-platform.org/) - 基于 Asterisk 构建的全功能 IPBX 解决方案，集成了 Web 管理界面和 RESTful API。([源代码](https://github.com/wazo-platform)) `GPL-3.0` `Python`
 * [Yeti-Switch](https://yeti-switch.org/) - 运营商级 Class 4 软交换（SBC），集成计费和路由引擎以及 REST API。([演示](https://demo.yeti-switch.org/)，[源代码](https://github.com/yeti-switch)) `GPL-2.0` `C++/Ruby`
 
-### 通信 - 社交网络和论坛
+### <a id="communication---social-networks-and-forums"></a>通信 - 社交网络和论坛
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -525,7 +525,7 @@
 * * [Talkyard](https://www.talkyard.io/) - 创建社区，让用户提出想法并获得问题解答，还能开展友好、开放式的讨论和聊天。融合了 Slack、StackOverflow、Discourse、Reddit 和 Disqus 的特点。([Demo](https://www.talkyard.io/forum/latest), [Source Code](https://github.com/debiki/talkyard)) `AGPL-3.0` `Docker/Scala`
 * * [yarn.social](https://yarn.social) - 类似 Twitter™ 的去中心化短消息平台。无广告、无跟踪，内容归你，数据由你掌控。([Source Code](https://git.mills.io/yarnsocial/yarn)) `MIT` `Go`
 
-### 通信 - 视频会议
+### <a id="communication---video-conferencing"></a>通信 - 视频会议
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -543,7 +543,7 @@
 * [MiroTalk SFU](https://sfu.mirotalk.com) - 简单、安全且可扩展的实时视频会议，支持最高 4K 分辨率，兼容所有浏览器和平台。([Demo](https://sfu.mirotalk.com/newroom), [Source Code](https://github.com/miroslavpejic85/mirotalksfu)) `AGPL-3.0` `Nodejs/Docker`
 * [plugNmeet](https://www.plugnmeet.org/) - 可扩展的高性能网络会议系统。([Demo](https://demo.plugnmeet.com/login.html), [Source Code](https://github.com/mynaparrot/plugNmeet-server)) `MIT` `Docker/Go`
 
-### 通信 - XMPP - 服务器
+### <a id="communication---xmpp---servers"></a>通信 - XMPP - 服务器
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -556,7 +556,7 @@
 * [Snikket](https://snikket.org/) - 一体化的 Docker 化 XMPP 解决方案，包含 Web 管理界面和客户端。([Source Code](https://github.com/snikket-im/snikket-server), [Clients](https://snikket.org/app/)) `Apache-2.0` `Docker`
 * [Tigase](https://tigase.net/xmpp-server) - 使用 Java 实现的 XMPP 服务器。([Source Code](https://github.com/tigase/tigase-server)) `GPL-3.0` `Java`
 
-### 通信 - XMPP - Web 客户端
+### <a id="communication---xmpp---web-clients"></a>通信 - XMPP - Web 客户端
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -566,7 +566,7 @@
 * [Libervia](https://repos.goffi.org/libervia-web) - Salut à Toi 的 Web 前端。`AGPL-3.0` `Python`
 * [Salut à Toi](https://www.salut-a-toi.org/) - 多用途、多前端、自由且去中心化的通信工具。([Source Code](https://repos.goffi.org/libervia-backend)) `AGPL-3.0` `Python`
 
-### 社区支持农业（CSA）
+### <a id="community-supported-agriculture-csa"></a>社区支持农业（CSA）
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -583,7 +583,7 @@
 * [OpenOlitor](https://openolitor.org/) - 面向社区支持农业组织的管理平台。([Source Code](https://github.com/OpenOlitor/openolitor-server)) `AGPL-3.0` `Scala`
 * [teikei](https://github.com/teikei/teikei) - 基于众包数据绘制社区支持农业分布地图的 Web 应用。([Demo](https://ernte-teilen.org/karte/#/)) `AGPL-3.0` `Nodejs`
 
-### 会议管理
+### <a id="conference-management"></a>会议管理
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -597,7 +597,7 @@
 * [osem](https://osem.io/) - 专为自由软件会议设计的活动管理系统。([Source Code](https://github.com/openSUSE/osem)) `MIT` `Ruby/Docker`
 * [pretalx](https://pretalx.org) - 基于 Web 的活动管理系统，支持征集演讲提案、审核投稿和安排演讲日程，并可与各种相关工具进行数据导入和导出。([Source Code](https://github.com/pretalx/pretalx)) `Apache-2.0` `Python`
 
-### 内容管理系统 (CMS)
+### <a id="content-management-systems-cms"></a>内容管理系统 (CMS)
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -647,7 +647,7 @@
 * [WonderCMS](https://www.wondercms.com) - 自 2008 年以来最小巧的纯文件 CMS。([演示](https://www.wondercms.com/demo), [源代码](https://github.com/WonderCMS/wondercms)) `MIT` `PHP`
 * [WordPress](https://wordpress.org/) - 全球使用最广泛的博客和 CMS 引擎。([源代码](https://github.com/WordPress/WordPress)) `GPL-2.0` `PHP`
 
-### 客户关系管理（CRM）
+### <a id="customer-relationship-management-crm"></a>客户关系管理（CRM）
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -663,7 +663,7 @@
 * [SuiteCRM](https://suitecrm.com) - 屡获殊荣的企业级 CRM 系统。([源代码](https://github.com/SuiteCRM/SuiteCRM)) `AGPL-3.0` `PHP`
 * [Twenty](https://twenty.com) - 现代化 CRM，兼具灵活性、丰富的高级功能和简洁优雅的设计。([源代码](https://github.com/twentyhq/twenty)) `AGPL-3.0` `Docker`
 
-### 数据库管理
+### <a id="database-management"></a>数据库管理
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -692,7 +692,7 @@
 * [OrcaQ](https://orca-q.com) - 现代化数据库客户端和 IDE，内置 AI 助手，可用于管理、查询和探索多种类型的数据库。([源代码](https://github.com/cin12211/orca-q)) `MIT` `Nodejs/deb/Docker`
 * [StackRender](https://stackrender.io/) - 数据库架构设计和 SQL 迁移生成工具，支持 PostgreSQL、MySQL、MariaDB、SQLite、SQL Server 和 Oracle。([演示](https://app.stackrender.io/), [源代码](https://github.com/stackrender/stackrender)) `AGPL-3.0` `Nodejs/Docker`
 
-### DNS
+### <a id="dns"></a>DNS
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -707,7 +707,7 @@
 * [Pi-hole](https://pi-hole.net/) - 用于拦截互联网广告的黑洞服务，提供用于管理和监控的 GUI。([Source Code](https://github.com/pi-hole/pi-hole)) `EUPL-1.2` `Shell/PHP/Docker`
 * [Technitium DNS Server](https://technitium.com/dns/) - 具备广告拦截功能的权威/递归 DNS 服务器。([Source Code](https://github.com/TechnitiumSoftware/DnsServer)) `GPL-3.0` `Docker/C#`
 
-### 文档管理
+### <a id="document-management"></a>文档管理
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -733,7 +733,7 @@
 * [SnapOtter](https://snapotter.com) - 提供 200 多种 Web 工具的套件，可用于转换和编辑图像、视频、音频及 PDF 文件。功能包括基于图层的图像编辑器、OCR、转录、背景移除和批量处理流水线（SmallPDF、iLovePDF 和 CloudConvert 的替代方案）。([Demo](https://demo.snapotter.com), [Source Code](https://github.com/snapotter-hq/SnapOtter)) `AGPL-3.0` `Docker`
 * [Stirling-PDF](https://github.com/Stirling-Tools/Stirling-PDF) - 本地托管的 Web 应用程序，可对 PDF 文件执行合并、拆分、格式转换和 OCR 等各种操作。`Apache-2.0` `Docker/Java`
 
-### 文档管理 - 电子书
+### <a id="document-management---e-books"></a>文档管理 - 电子书
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -755,7 +755,7 @@
 * [Stump](https://www.stumpapp.dev) - 快速的漫画、日漫和数字图书服务器，支持 OPDS。([Source Code](https://github.com/stumpapp/stump)) `MIT` `Rust`
 * [Tome](https://tome.bndct.sh) - 电子书和漫画书库服务器，支持 Web 阅读器、OPDS 和元数据获取。KOReader 插件可记录每次阅读会话并双向同步阅读进度，从而提供连续阅读记录、阅读速度、热力图和单本书籍统计信息。([Source Code](https://github.com/bndct-devops/tome), [Clients](https://github.com/bndct-devops/tome/blob/main/docs/koreader-plugin.md)) `AGPL-3.0` `Docker`
 
-### 文档管理 - 机构知识库和数字图书馆软件
+### <a id="document-management---institutional-repository-and-digital-library-software"></a>文档管理 - 机构知识库和数字图书馆软件
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -768,7 +768,7 @@
 * [Islandora](https://www.islandora.ca/) - 用于浏览和管理基于 Fedora 的数字仓库的 Drupal 模块。([Demo](https://sandbox.islandora.ca/), [Source Code](https://github.com/Islandora/islandora)) `GPL-3.0` `PHP`
 * [Samvera Hyrax](https://samvera.org/) - Samvera 框架的前端。Samvera 本身是一个基于 Ruby on Rails 的应用程序，用于浏览和管理基于 Fedora 的数字仓库。([Source Code](https://github.com/samvera/hyrax)) `Apache-2.0` `Ruby`
 
-### 文档管理 - 集成图书馆系统（ILS）
+### <a id="document-management---integrated-library-systems-ils"></a>文档管理 - 集成图书馆系统（ILS）
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -780,7 +780,7 @@
 * [Koha](https://koha-community.org/) - 企业级 ILS，提供采访、流通、编目、标签打印等模块，还支持在无法访问互联网时进行离线流通，以及更多功能。([Demo](https://koha-community.org/demo/), [Source Code](https://github.com/Koha-Community/Koha)) `GPL-3.0` `Perl`
 * [RERO ILS](https://rero21.ch/) - 大规模 ILS，可作为服务运行并支持联盟管理功能，主要面向图书馆网络。包含大多数标准模块（流通、采访、编目等），并提供面向公众和专业人员的 Web 界面。([Demo](https://ils.test.rero.ch/), [Source Code](https://github.com/rero/rero-ils)) `AGPL-3.0` `Python/Docker`
 
-### 电子商务
+### <a id="e-commerce"></a>电子商务
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -810,7 +810,7 @@
 * [Vendure](https://www.vendure.io) - 无头商务框架。([演示](https://demo.vendure.io), [源代码](https://github.com/vendurehq/vendure)) `MIT` `Nodejs`
 * [WooCommerce](https://woocommerce.com/) - 基于 WordPress 的电子商务解决方案。([源代码](https://github.com/woocommerce/woocommerce)) `GPL-3.0` `PHP`
 
-### 联合身份与身份验证
+### <a id="federated-identity--authentication"></a>联合身份与身份验证
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -818,7 +818,7 @@
 
 **请访问 [awesome-sysadmin/身份管理](https://github.com/awesome-foss/awesome-sysadmin#identity-management)**
 
-### 订阅源阅读器
+### <a id="feed-readers"></a>订阅源阅读器
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -849,7 +849,7 @@
 * * [Upvote RSS](https://www.upvote-rss.com/) `⚠` - 从 Reddit、Hacker News、Lemmy、Mbin 等平台生成内容丰富的 RSS 订阅源。([演示](https://www.upvote-rss.com/), [源代码](https://github.com/johnwarne/upvote-rss)) `MIT` `Docker/PHP`
 * * [Yarr](https://github.com/nkanaev/yarr) - Yarr（yet another rss reader）是一款基于 Web 的订阅源聚合器，既可作为桌面应用程序使用，也可作为个人服务器运行。`MIT` `Go`
 
-### 文件传输与同步
+### <a id="file-transfer--synchronization"></a>文件传输与同步
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -874,7 +874,7 @@
 * * [Syncthing](https://syncthing.net/) - 点对点文件同步工具。([源代码](https://github.com/syncthing/syncthing)) `MPL-2.0` `Go/Docker/deb`
 * * [Unison](https://www.cis.upenn.edu/~bcpierce/unison/) - 适用于 OSX、Unix 和 Windows 的文件同步工具。([源代码](https://github.com/bcpierce00/unison)) `GPL-3.0` `deb/OCaml`
 
-### 文件传输 - 分布式文件系统
+### <a id="file-transfer---distributed-filesystems"></a>文件传输 - 分布式文件系统
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -882,7 +882,7 @@
 
 **请访问 [awesome-sysadmin/Distributed Filesystems](https://github.com/awesome-foss/awesome-sysadmin#distributed-filesystems)**
 
-### 文件传输 - 对象存储与文件服务器
+### <a id="file-transfer---object-storage--file-servers"></a>文件传输 - 对象存储与文件服务器
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -895,7 +895,7 @@
 * [Zenko CloudServer](https://www.zenko.io/cloudserver) - 实现了 Amazon S3 协议的前端接口，并提供对多个云平台的后端存储支持，包括 Azure 和 Google。([源代码](https://github.com/scality/cloudserver)) `Apache-2.0` `Docker/Nodejs`
 * [ZOT OCI Registry](https://zotregistry.dev) - 可用于生产环境、厂商中立且原生支持 OCI 的容器镜像仓库。([演示](https://zothub.io), [源代码](https://github.com/project-zot/zot)) `Apache-2.0` `Go/Docker`
 
-### 文件传输 - 点对点文件共享
+### <a id="file-transfer---peer-to-peer-filesharing"></a>文件传输 - 点对点文件共享
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -911,7 +911,7 @@
 * [Transmission](https://transmissionbt.com/) - 快速、简单、免费的 BitTorrent 客户端。([源代码](https://github.com/transmission/transmission)) `GPL-3.0` `C++/deb`
 * [Webtor](https://github.com/webtor-io/self-hosted) - 基于 Web 的种子客户端，支持即时音频和视频流播放。([演示](https://webtor.io)) `MIT` `Docker`
 
-### 文件传输 - 一键式与拖放上传
+### <a id="file-transfer---single-click--drag-n-drop-upload"></a>文件传输 - 一键式与拖放上传
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -946,7 +946,7 @@
 * [XBackBone](https://xbackbone.app/) - 简单、快速且轻量级的文件管理器，可与 ShareX 等即时分享工具集成。([Source Code](https://github.com/SergiX44/XBackBone)) `AGPL-3.0` `PHP/Docker`
 * [Zipline](https://github.com/diced/zipline) - 轻量、快速且可靠的文件分享服务器，通常与 ShareX 配合使用，提供基于 React 的 Web UI 和高速 API。 `MIT` `Docker/Nodejs`
 
-### 文件传输 - 基于 Web 的文件管理器
+### <a id="file-transfer---web-based-file-managers"></a>文件传输 - 基于 Web 的文件管理器
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -970,7 +970,7 @@
 * [TagSpaces](https://www.tagspaces.org/) - 离线、跨平台的文件管理与整理工具，也可用作笔记应用。该应用的 WebDAV 版本可以部署在 Nextcloud 或 ownCloud 等 WebDAV 服务器上。([Demo](https://demo.tagspaces.com), [Source Code](https://github.com/tagspaces/tagspaces)) `AGPL-3.0` `Nodejs`
 * [Tiny File Manager](https://tinyfilemanager.github.io) - 基于 PHP 的 Web 文件管理器，简单、快速、轻量，整个管理器仅由一个文件组成。([Demo](https://tinyfilemanager.github.io/demo/), [Source Code](https://github.com/prasathmani/tinyfilemanager)) `GPL-3.0` `PHP`
 
-### 游戏
+### <a id="games"></a>游戏
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -998,7 +998,7 @@
 * [Veloren](https://veloren.net/) - 多人 RPG 游戏，灵感来自 Cube World、Legend of Zelda、Dwarf Fortress 和 Minecraft。([Source Code](https://gitlab.com/veloren/veloren)) `GPL-3.0` `Rust`
 * [Zero-K](https://zero-k.info/) - 基于 Springrts 引擎的传统即时战略游戏，注重通过地形改造、物理机制和大量独特单位发挥玩家的创造力，同时保持良好的平衡性，以支持竞技对战。([Source Code](https://github.com/ZeroK-RTS/Zero-K)) `GPL-2.0` `Lua`
 
-### 游戏 - 管理工具与控制面板
+### <a id="games---administrative-utilities--control-panels"></a>游戏 - 管理工具与控制面板
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1028,7 +1028,7 @@
 * [SourceBans++](https://sbpp.github.io/) - 用于管理运行在 Source 引擎上的游戏的管理员、封禁和通信系统。([Source Code](https://github.com/sbpp/sourcebans-pp)) `CC-BY-SA-4.0` `PHP`
 * [Sunshine](https://app.lizardbyte.dev/Sunshine/) - 面向 Moonlight 的远程游戏串流主机，支持最高 120 FPS 和 4K 分辨率。([Source Code](https://github.com/SunshineStream/Sunshine)) `GPL-3.0` `C++/deb/Docker`
 
-### 家谱
+### <a id="genealogy"></a>家谱
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1040,7 +1040,7 @@
 * [Gramps Web](https://www.grampsweb.org/) - 用于协作式家谱管理的 Web 应用，基于 Gramps 桌面家谱应用开发，并与其兼容互通。([Demo](https://gramps-project.github.io/gramps-web-api/), [Source Code](https://github.com/gramps-project/gramps-web-api)) `AGPL-3.0` `Docker`
 * [webtrees](https://www.webtrees.net) - 领先的在线协作式家谱应用程序。([Demo](https://dev.webtrees.net/demo-stable/index.php?ctype=gedcom\&ged=demo), [Source Code](https://github.com/fisharebest/webtrees)) `GPL-3.0` `PHP`
 
-### 生成式人工智能（GenAI）
+### <a id="generative-artificial-intelligence-genai"></a>生成式人工智能（GenAI）
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1061,7 +1061,7 @@
 * * [SlopTotal](https://sloptotal.com) - 在自己的硬件上运行 23 种开放检测器，通过展示每个检测引擎的评分来识别 AI 生成的文本。([Demo](https://sloptotal.com), [Source Code](https://github.com/pablocaeg/sloptotal)) `MIT` `Python/Docker`
 * * [Vane](https://github.com/ItzCrazyKns/Vane) - AI 驱动的搜索引擎（Perplexity AI 的替代方案）。`MIT` `Docker`
 
-### 群件
+### <a id="groupware"></a>群件
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1083,7 +1083,7 @@
 * * [Tracim](https://github.com/tracim/tracim) - 团队协作平台，支持文件、讨论串、笔记、日程等功能。`AGPL-3.0/LGPL-3.0/MIT` `Python`
 * * [Zimbra Collaboration](https://www.zimbra.com/) - 电子邮件、日历和协作服务器，提供 Web 界面及丰富的集成能力。([Source Code](https://github.com/zimbra)) `GPL-2.0/CPAL-1.0` `Java`
 
-### 健康与健身
+### <a id="health-and-fitness"></a>健康与健身
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1097,7 +1097,7 @@
 * [OpenEMR](https://www.open-emr.org/) - 电子健康记录和医疗机构管理解决方案。([演示](https://www.open-emr.org/demo/), [源代码](https://github.com/openemr/openemr)) `GPL-3.0` `PHP/Docker`
 * [wger](https://wger.de/) - 基于 Web 的个人锻炼、健身和体重记录与追踪工具。也可用作简单的健身房管理工具，并提供完整的 REST API。([演示](https://wger.de/en/dashboard), [源代码](https://github.com/wger-project/wger)) `AGPL-3.0` `Python/Docker`
 
-### 人力资源管理（HRM）
+### <a id="human-resources-management-hrm"></a>人力资源管理（HRM）
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1107,7 +1107,7 @@
 * [Frappe HR](https://frappe.io/hr) - 完整的 HRMS 解决方案，包含 13 个以上的模块，涵盖员工管理、入职管理、休假管理、薪资管理、税务管理等功能。([源代码](https://github.com/frappe/hrms)) `GPL-3.0` `Docker/Python/Nodejs`
 * [MintHCM](https://minthcm.org/) - 基于两款知名企业应用 SugarCRM Community Edition 和 SuiteCRM 构建的人力资本管理工具。([源代码](https://github.com/minthcm/minthcm)) `AGPL-3.0` `PHP`
 
-### 身份管理
+### <a id="identity-management"></a>身份管理
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1115,7 +1115,7 @@
 
 **请访问 [awesome-sysadmin/身份管理](https://github.com/awesome-foss/awesome-sysadmin#identity-management)**
 
-### 物联网（IoT）
+### <a id="internet-of-things-iot"></a>物联网（IoT）
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1144,7 +1144,7 @@
 * [Thingsboard](https://thingsboard.io/) - IoT 平台，提供设备管理、数据采集、处理和可视化功能。([Demo](https://demo.thingsboard.io/signup), [Source Code](https://github.com/thingsboard/thingsboard)) `Apache-2.0` `Java/Docker/K8S`
 * [WebThings Gateway](https://webthings.io/gateway/) - Web of Things 的实现，包括 WebThings Gateway 和 WebThings Framework。([Source Code](https://github.com/WebThingsIO/gateway)) `MPL-2.0` `Nodejs`
 
-### 库存管理
+### <a id="inventory-management"></a>库存管理
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1164,7 +1164,7 @@
 * [Part-DB](https://docs.part-db.de/) - 用于管理电子元器件的库存管理系统。([Demo](https://demo.part-db.de/en/), [Source Code](https://github.com/Part-DB/Part-DB-server)) `AGPL-3.0` `Docker/PHP/Nodejs`
 * [Spoolman](https://github.com/Donkie/Spoolman) - 用于追踪 3D 打印机耗材线轴库存。 `MIT` `Docker/Python`
 
-### 知识管理工具
+### <a id="knowledge-management-tools"></a>知识管理工具
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1180,7 +1180,7 @@
 * [SiYuan](https://b3log.org/siyuan/) - 注重隐私的个人知识管理软件，使用 TypeScript 和 Golang 编写。([Source Code](https://github.com/siyuan-note/siyuan)) `AGPL-3.0` `Docker/Go`
 * [TeamMapper](https://github.com/b310-digital/teammapper) - 自行托管并创建思维导图。与团队成员共享思维导图会话，实时协作编辑思维导图。([Demo](https://map.kits.blog)) `MIT` `Docker/Nodejs`
 
-### 学习与课程
+### <a id="learning-and-courses"></a>学习与课程
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1202,7 +1202,7 @@
 * [RELATE](https://documen.tician.de/relate/) - 课程管理软件包，提供灵活的规则、统计信息、多课程支持和班级日历等功能。([Source Code](https://github.com/inducer/relate)) `MIT` `Python`
 * [RosarioSIS](https://www.rosariosis.org/) - 用于学校管理的学生信息系统，包含学生人口统计信息、成绩、课程安排、考勤、学生账单、纪律管理和餐饮服务等模块。([Demo](https://www.rosariosis.org/demo/), [Source Code](https://gitlab.com/francoisjacquet/rosariosis/)) `GPL-2.0` `PHP`
 
-### 制造业
+### <a id="manufacturing"></a>制造业
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1216,7 +1216,7 @@
 * [Octoprint](https://octoprint.org/) - 简洁易用的 Web 界面，用于控制消费级 3D 打印机。([Source Code](https://github.com/OctoPrint/OctoPrint)) `AGPL-3.0` `Docker/Python`
 * [Orkyo Community](https://orkyo.com) - 面向制造团队的生产排程工具，为执行生产任务所需的机器、人员和工具提供统一的计划。([Demo](https://orkyo.com/demo), [Source Code](https://github.com/Kymr10n/orkyo-community)) `AGPL-3.0` `C#/Docker`
 
-### 地图与全球定位系统（GPS）
+### <a id="maps-and-global-positioning-system-gps"></a>地图与全球定位系统（GPS）
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1244,7 +1244,7 @@
 * * [TRIP](https://itskovacs-trip.netlify.app/) - 简约的 POI 地图追踪与行程规划工具。([Demo](https://itskovacs-trip.netlify.app/home), [Source Code](https://github.com/itskovacs/trip)) `MIT` `Docker`
 * * [wanderer](https://github.com/open-wanderer/wanderer) - 轨迹数据库，可上传已记录的轨迹或创建新轨迹，并添加各种元数据，从而构建易于搜索的目录。([Demo](https://demo.wanderer.to)) `AGPL-3.0` `Docker/Go/Nodejs`
 
-### 媒体管理
+### <a id="media-management"></a>媒体管理
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1283,7 +1283,7 @@
 * [youtube-dl-nas](https://hyeonsangjeon.github.io/youtube-dl-nas/) `⚠` - 支持身份验证的 yt-dlp 下载队列，可下载视频、音频和字幕，并提供历史记录、移动端分享和 NAS 文件管理功能（youtube-dl-server 的分支项目）。 ([Source Code](https://github.com/hyeonsangjeon/youtube-dl-nas)) `MIT` `Python/Docker`
 * [YoutubeDL-Server](https://github.com/nbr23/youtube-dl-server) - Youtube-DL 的 Web 和 REST 接口，可将视频下载到服务器。 `MIT` `Python/Docker`
 
-### 媒体流
+### <a id="media-streaming"></a>媒体流
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1295,7 +1295,7 @@
 
 *另请参阅： [流媒体系统列表 - Wikipedia](https://en.wikipedia.org/wiki/List_of_streaming_media_systems), [流媒体系统比较 - Wikipedia](https://en.wikipedia.org/wiki/Comparison_of_streaming_media_systems)*
 
-### 媒体流媒体 - 音频流媒体
+### <a id="media-streaming---audio-streaming"></a>媒体流媒体 - 音频流媒体
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1331,7 +1331,7 @@
 * [SwingMusic](https://swingmusic.vercel.app/) - 用于播放和流式传输本地音频文件的精美音乐播放器及服务器。就像一个更酷的 Spotify……但音乐由你自己提供。([源代码](https://github.com/swingmx/swingmusic)) `MIT` `Python/Docker`
 * [vod2pod-rss](https://github.com/madiele/vod2pod-rss) `⚠` - 将 YouTube 和 Twitch 频道转换为播客，无需存储文件。实时将点播视频（VoD）转码为 192k MP3，并生成供播客客户端使用的 RSS 订阅源。`MIT` `Docker`
 
-### 媒体流 - 多媒体流
+### <a id="media-streaming---multimedia-streaming"></a>媒体流 - 多媒体流
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1357,7 +1357,7 @@
 * [µStreamer](https://github.com/pikvm/ustreamer) - 轻量且高速的服务器，可将任意 V4L2 设备的 MJPEG 视频流传输到网络。`GPL-3.0` `C/deb`
 * [üWave](https://u-wave.net/) `⚠` - 协同听媒体平台。用户轮流播放来自 YouTube、SoundCloud 等各种媒体源的内容，包括歌曲、演讲、游戏视频等。([演示](https://wlk.yt/)，[源代码](https://github.com/u-wave)) `MIT` `Nodejs`
 
-### 媒体流 - 视频流
+### <a id="media-streaming---video-streaming"></a>媒体流 - 视频流
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1380,7 +1380,7 @@
 * [Tube](https://git.mills.io/prologic/tube) - 类似 YouTube 的视频分享应用（没有审查，也没有不需要的功能！），使用 Go 编写，支持自动转码为 MP4 H.265 AAC、多个内容集合和 RSS 订阅源。`MIT` `Go`
 * [VideoLAN Client (VLC)](https://www.videolan.org/) - 跨平台多媒体播放器客户端和服务器，支持大多数多媒体文件，以及 DVD、音频 CD、VCD 和各种流媒体协议。([源代码](https://code.videolan.org/videolan/vlc)) `GPL-2.0` `C/deb`
 
-### 其他
+### <a id="miscellaneous"></a>其他
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1461,7 +1461,7 @@
 * [Yamtrack](https://github.com/FuzzyGrim/Yamtrack) `⚠` - 媒体追踪工具，可记录电影、电视剧、动漫、漫画、电子游戏和书籍。([Demo](https://github.com/FuzzyGrim/Yamtrack?tab=readme-ov-file#demo)) `AGPL-3.0` `Docker/Python`
 * [Zero-TOTP](https://zero-totp.com) - 基于零知识加密技术构建的完整、可靠、安全且遵循零信任原则的 Web 应用，用于存储 TOTP 验证码。([Source Code](https://github.com/SeaweedbrainCY/zero-totp)) `GPL-3.0` `Docker`
 
-### 资金、预算与管理
+### <a id="money-budgeting--management"></a>资金、预算与管理
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1507,7 +1507,7 @@
 * [WYGIWYH](https://github.com/eitchtee/WYGIWYH) - 简单而强大的财务跟踪工具。([Demo](https://wygiwyh-demo.herculino.com/)) `AGPL-3.0` `Docker/Python`
 * [YAFFA](https://www.yaffa.cc) - 个人财务管理 Web 应用，可用于跟踪资金、支出、预算和投资，还能帮助进行长期财务规划。([Demo](https://sandbox.yaffa.cc), [Source Code](https://github.com/kantorge/yaffa)) `MIT` `PHP`
 
-### 监控与状态页面
+### <a id="monitoring--status-pages"></a>监控与状态页面
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1517,7 +1517,7 @@
 
 *Related: [个人仪表板](#personal-dashboards)*
 
-### 网络工具
+### <a id="network-utilities"></a>网络工具
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1537,7 +1537,7 @@
 * [Wakupator](https://github.com/Gibus21250/Wakupator) - 基于网络流量的局域网唤醒（Wake On LAN）设备管理器。`MIT` `C`
 * [whois](https://github.com/KincaidYang/whois) - 用于查询域名、IP 地址、CIDR 前缀和 ASN 的 WHOIS/RDAP API，支持统一 JSON 输出、缓存、API 密钥身份验证、批量查询，以及面向 AI 助手的 MCP 支持。([演示](https://whois.ddnsip.cn/example.com)) `MIT` `Go/Docker`
 
-### 笔记与编辑器
+### <a id="note-taking--editors"></a>笔记与编辑器
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1568,7 +1568,7 @@
 * [Turtl](https://turtl.it/) - 完全注重隐私的个人数据库和笔记应用。([Source Code](https://github.com/turtl)) `GPL-3.0` `CommonLisp`
 * [Writing](https://josephernest.github.io/writing/) - 轻量、无干扰的浏览器文本编辑器（支持 Markdown 和 LaTeX），写作时不会出现延迟。([Source Code](https://github.com/josephernest/writing)) `MIT` `Javascript`
 
-### 办公套件
+### <a id="office-suites"></a>办公套件
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1581,7 +1581,7 @@
 * [Grist](https://getgrist.com/) - 新一代电子表格，支持关系型数据结构、基于公式的访问控制，以及可移植的独立文件格式（Airtable 的替代品）。([Demo](https://docs.getgrist.com), [Source Code](https://github.com/gristlabs/grist-core)) `Apache-2.0` `Nodejs/Python/Docker`
 * [ONLYOFFICE](https://helpcenter.onlyoffice.com/faq/server-opensource.aspx) - 办公套件，可在一个平台中统一管理文档、项目、团队和客户关系。([Source Code](https://github.com/ONLYOFFICE/DocumentServer)) `AGPL-3.0` `Nodejs/Docker`
 
-### 密码管理器
+### <a id="password-managers"></a>密码管理器
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1595,7 +1595,7 @@
 * [Teampass](https://teampass.net/) - 专为协作式密码管理设计的密码管理器。使用一个对称密钥加密所有共享密码和团队密码，并将密钥存储在服务器端的文件和数据库中。可在运行 Apache、MySQL 和 PHP 的任何服务器上使用。([Source Code](https://github.com/nilsteampassnet/TeamPass)) `GPL-3.0` `PHP`
 * [Vaultwarden](https://github.com/dani-garcia/vaultwarden) - 使用 Rust 编写的轻量级 Bitwarden 服务器 API 实现。 `GPL-3.0` `Rust/Docker`
 
-### 粘贴板
+### <a id="pastebins"></a>粘贴板
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1623,7 +1623,7 @@
 * [Wastebin](https://github.com/matze/wastebin) - 轻量、极简且快速的粘贴板，使用 SQLite 作为后端。([Demo](https://bin.bloerg.net)) `MIT` `Rust/Docker`
 * [Yopass](https://github.com/jhaals/yopass) - 安全地分享机密信息、密码和文件。([Demo](https://yopass.se/)) `Apache-2.0` `Go/Docker`
 
-### 个人仪表板
+### <a id="personal-dashboards"></a>个人仪表板
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1651,7 +1651,7 @@
 * * [Starbase 80](https://github.com/notclickable-jordan/starbase-80) - 简洁的主页，采用 iPad 风格的应用程序网格布局，适用于移动设备和桌面设备。使用单个 JSON 配置文件。`MIT` `Docker`
 * * [Your Spotify](https://github.com/Yooooomi/your_spotify) `⚠` - 可以记录 Spotify 的收听活动，并通过 Web 应用程序提供相关统计数据。`MIT` `Nodejs/Docker`
 
-### 照片图库
+### <a id="photo-galleries"></a>照片图库
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1681,7 +1681,7 @@
 * [Thumbor](http://thumbor.org/) - 智能图像处理服务，支持按需裁剪、调整尺寸、应用滤镜和优化图像。([Source Code](https://github.com/thumbor/thumbor)) `MIT` `Python/Docker`
 * [Zenphoto](https://www.zenphoto.org/) - 图库和 CMS 项目。([Source Code](https://github.com/zenphoto/zenphoto)) `GPL-2.0` `PHP`
 
-### 投票与活动
+### <a id="polls-and-events"></a>投票与活动
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1709,7 +1709,7 @@
 * [OpnForm](https://opnform.com) - 美观易用的表单构建工具。 ([Demo](https://opnform.com/forms/create/guest), [Source Code](https://github.com/OpnForm/OpnForm)) `AGPL-3.0` `PHP/Nodejs/Docker`
 * [Revel](https://www.letsrevel.io) `⚠` - 面向社区的活动管理与票务平台。 ([Demo](https://demo.letsrevel.io), [Source Code](https://github.com/letsrevel/revel-backend), [Clients](https://github.com/letsrevel)) `MIT` `Python/Docker`
 
-### 代理
+### <a id="proxy"></a>代理
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1728,7 +1728,7 @@
 * [Squid](http://www.squid-cache.org/) - 支持 HTTP、HTTPS、FTP 等协议的 Web 缓存代理。通过缓存并重复使用经常请求的网页，减少带宽消耗并缩短响应时间。 ([Source Code](https://code.launchpad.net/squid)) `GPL-2.0` `C/deb`
 * [Tinyproxy](https://tinyproxy.github.io/) - 轻量级 HTTP/HTTPS 代理守护进程。 ([Source Code](https://github.com/tinyproxy/tinyproxy)) `GPL-2.0` `C/deb`
 
-### 食谱管理
+### <a id="recipe-management"></a>食谱管理
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1745,7 +1745,7 @@
 * * [Vanilla Cookbook](https://vanilla-cookbook.readthedocs.io/en/) - 一款将复杂性隐藏在底层的食谱管理工具，力求让用户体验尽可能简洁、纯粹。([Source Code](https://github.com/jt196/vanilla-cookbook)) `GPL-3.0` `Docker/Nodejs`
 * * [What To Cook?](https://github.com/kassner/whattocook) - 根据家中现有的食材，为你推荐今天可以烹饪的菜谱。`AGPL-3.0` `Docker`
 
-### 远程访问
+### <a id="remote-access"></a>远程访问
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1761,7 +1761,7 @@
 * * [Termix](https://docs.termix.site/) - 无需客户端的 Web 服务器管理平台，提供 SSH 终端、隧道和文件编辑功能。([Source Code](https://github.com/Termix-SSH/Termix)) `Apache-2.0` `Docker`
 * * [Warpgate](https://github.com/warp-tech/warpgate) - 完全透明的 SSH、HTTPS、Kubernetes、MySQL 和 Postgres 堡垒/PAM，无需安装额外的客户端软件。`Apache-2.0` `Rust/Docker`
 
-### 资源规划
+### <a id="resource-planning"></a>资源规划
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1778,7 +1778,7 @@
 * * [OFBiz](https://ofbiz.apache.org/) - 企业资源规划系统，提供一套灵活的商业应用程序，可适用于各个行业。([Source Code](https://github.com/apache/ofbiz-framework)) `Apache-2.0` `Java`
 * * [Tryton](https://www.tryton.org/) - 商业管理解决方案。([Demo](https://www.tryton.org/demo), [Source Code](https://foss.heptapod.net/tryton/tryton)) `GPL-3.0` `Python`
 
-### 搜索引擎
+### <a id="search-engines"></a>搜索引擎
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1799,7 +1799,7 @@
 * [Websurfx](https://github.com/neon-mmd/websurfx) `⚠` - 聚合其他搜索引擎的搜索结果（元搜索引擎），不含广告，同时注重隐私和安全。该工具速度极快，并提供高度可定制性（SearX 的替代方案）。 `AGPL-3.0` `Rust/Docker`
 * [Yacy](https://yacy.net/en/index.html) - 基于对等网络的去中心化搜索引擎服务器。([源代码](https://github.com/yacy/yacy_search_server)) `GPL-2.0` `Java/Docker/K8S`
 
-### 自托管解决方案
+### <a id="self-hosting-solutions"></a>自托管解决方案
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1828,7 +1828,7 @@
 * [xsrv](https://xsrv.readthedocs.io/) - 在自己的服务器上安装和管理服务及应用。([Source Code](https://github.com/nodiscc/xsrv)) `GPL-3.0` `Ansible/Shell`
 * [YunoHost](https://yunohost.org/) - 旨在让所有人都能轻松使用自托管服务的服务器操作系统。([Demo](https://yunohost.org/#/try), [Source Code](https://github.com/YunoHost)) `AGPL-3.0` `Python/Shell`
 
-### 软件开发
+### <a id="software-development"></a>软件开发
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1836,7 +1836,7 @@
 
 **请访问 [软件开发 - API 管理](#software-development---api-management), [软件开发 - 持续集成与持续部署](#software-development---continuous-integration--deployment), [软件开发 - FaaS 与无服务器](#software-development---faas--serverless), [软件开发 - IDE 与工具](#software-development---ide--tools), [软件开发 - 本地化](#software-development---localization), [软件开发 - 低代码](#software-development---low-code), [软件开发 - 项目管理](#software-development---project-management), [软件开发 - 测试](#software-development---testing), [软件开发 - 功能开关](#software-development---feature-toggle)**
 
-### 软件开发 - API 管理
+### <a id="software-development---api-management"></a>软件开发 - API 管理
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1855,7 +1855,7 @@
 * [Svix](https://svix.com) - Webhook 即服务，让 API 提供商能够轻松发送 Webhook。([Source Code](https://github.com/svix/svix-webhooks)) `MIT` `Docker/Rust`
 * [Tyk](https://tyk.io) - 快速且可扩展的 API 网关。Tyk 开箱即提供 API 管理平台，包含 API 网关、API 分析、开发者门户和 API 管理控制台。([Source Code](https://github.com/TykTechnologies/tyk)) `MPL-2.0` `Go/Docker/K8S`
 
-### 软件开发 - 持续集成与持续部署
+### <a id="software-development---continuous-integration--deployment"></a>软件开发 - 持续集成与持续部署
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1865,7 +1865,7 @@
 
 *Related: [自动化](#automation)*
 
-### 软件开发 - FaaS 与无服务器
+### <a id="software-development---faas--serverless"></a>软件开发 - FaaS 与无服务器
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1873,7 +1873,7 @@
 
 **请访问 [awesome-sysadmin/PaaS](https://github.com/awesome-foss/awesome-sysadmin#paas)**
 
-### 软件开发 - 功能开关
+### <a id="software-development---feature-toggle"></a>软件开发 - 功能开关
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1887,7 +1887,7 @@
 * [GO Feature Flag](https://gofeatureflag.org) - 简单、完整且轻量级的功能标志解决方案（LaunchDarkly 的替代方案）。([Source Code](https://github.com/thomaspoignant/go-feature-flag)) `MIT` `Go`
 * [Nona](https://nonaconfig.com) - 远程配置和功能标志服务，提供统一的 REST API、多个环境以及官方 JavaScript 和.NET 客户端（Firebase Remote Config 的替代方案）。([Source Code](https://github.com/Ryware/nona-config)) `Apache-2.0` `Docker`
 
-### 软件开发 - IDE 与工具
+### <a id="software-development---ide--tools"></a>软件开发 - IDE 与工具
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1908,7 +1908,7 @@
 * [RapidForge](https://rapidforge.io/) - 用于构建 Webhook、定时任务和页面的轻量级平台。可以使用 Bash 或 Lua 实现业务逻辑。([Source Code](https://github.com/rapidforge-io/rapidforge)) `Apache-2.0` `Go/Nodejs`
 * [RStudio Server](https://www.rstudio.com/products/rstudio/#Server) - 基于 Web 浏览器的 R 语言 IDE。([Source Code](https://github.com/rstudio/rstudio)) `AGPL-3.0` `Java/C++`
 
-### 软件开发 - 本地化
+### <a id="software-development---localization"></a>软件开发 - 本地化
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1919,7 +1919,7 @@
 * [Traduora](https://traduora.co) - 面向团队的翻译管理平台。([Source Code](https://github.com/ever-co/traduora)) `AGPL-3.0` `Docker/K8S/Nodejs`
 * [Weblate](https://weblate.org) - 基于 Web 的翻译工具，与版本控制系统紧密集成。([Source Code](https://github.com/WeblateOrg/weblate)) `GPL-3.0` `Python/Docker/K8S`
 
-### 软件开发 - 低代码
+### <a id="software-development---low-code"></a>软件开发 - 低代码
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1937,7 +1937,7 @@
 * [ToolJet](https://tooljet.io/) - 低代码框架，只需极少的工程投入即可构建和部署内部工具（Retool 和 Mendix 的替代方案）。([Source Code](https://github.com/ToolJet/ToolJet)) `GPL-3.0` `Nodejs/Docker/K8S`
 * [TrailBase](https://trailbase.io/) - 开源、亚毫秒级响应、单可执行文件的 Firebase 替代方案，提供类型安全的 REST 和实时 API、内置 JS/TS 运行时、身份验证及管理界面。([Demo](https://demo.trailbase.io), [Source Code](https://github.com/trailbaseio/trailbase)) `OSL-3.0` `Rust/Docker`
 
-### 软件开发 - 项目管理
+### <a id="software-development---project-management"></a>软件开发 - 项目管理
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1981,7 +1981,7 @@
 * [Tuleap](https://www.tuleap.org/) - 用于软件项目规划、跟踪、编码和协作的自由软件套件。([源代码](https://tuleap.net/plugins/git/tuleap/tuleap/stable?p=tuleap%2Fstable.git\&a=tree)) `GPL-2.0` `PHP`
 * [ZenTao](https://www.zentao.pm/) - 敏捷（Scrum）项目管理系统/工具。([源代码](https://github.com/easysoft/zentaopms)) `AGPL-3.0` `PHP`
 
-### 软件开发 - 测试
+### <a id="software-development---testing"></a>软件开发 - 测试
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -1991,7 +1991,7 @@
 * [Request Inbox](https://request-inbox.com/) - 收集并检查 HTTP 请求，用于测试和调试。支持创建和管理收件箱、捕获详细的请求数据以及配置自定义响应。([演示](https://request-inbox.com/), [源代码](https://github.com/jesusnoseq/request-inbox)) `Apache-2.0` `Docker`
 * [WebHook Tester](https://github.com/tarampampam/webhook-tester) - 功能强大的 WebHook 测试工具及更多功能。`MIT` `Docker/Go/deb/K8S`
 
-### 静态站点生成器
+### <a id="static-site-generators"></a>静态站点生成器
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -2001,7 +2001,7 @@
 
 *Related: [博客平台](#blogging-platforms), [照片图库](#photo-galleries), [内容管理系统 (CMS)](#content-management-systems-cms)*
 
-### 任务管理与待办事项列表
+### <a id="task-management--to-do-lists"></a>任务管理与待办事项列表
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -2033,7 +2033,7 @@
 * [Wekan](https://wekan.github.io/) - 类似 Trello 的看板工具。([源代码](https://github.com/wekan/wekan)) `MIT` `Nodejs`
 * [Will Be Done](https://will-be-done.app/) - 以离线优先为设计理念的任务管理器，支持每周计划、项目看板、实时同步、Vim 快捷键、桌面端快速添加，以及从主流任务管理器导入数据（TickTick、Todoist 的替代方案）。([演示](https://demo.will-be-done.app/), [源代码](https://github.com/will-be-done/will-be-done)) `AGPL-3.0` `Docker/Nodejs`
 
-### 工单系统
+### <a id="ticketing"></a>工单系统
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -2055,7 +2055,7 @@
 * [Rustrak](https://rustrak.github.io/rustrak/) - 兼容 Sentry SDK 的错误跟踪服务器，使用 SQLite 存储，空闲时内存占用仅为 32 MB。([Source Code](https://github.com/rustrak/rustrak)) `GPL-3.0` `Rust/Docker`
 * [Zammad](https://zammad.org/) - 易于使用且功能强大的客户支持与工单管理系统。([Source Code](https://github.com/zammad/zammad)) `AGPL-3.0` `Ruby/deb`
 
-### 时间跟踪
+### <a id="time-tracking"></a>时间跟踪
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -2072,7 +2072,7 @@
 * [Wakapi](https://wakapi.dev/) - 用于跟踪编码统计数据的工具，兼容 WakaTime。([Source Code](https://github.com/muety/wakapi)) `GPL-3.0` `Go/Docker`
 * [Ziit](https://ziit.app) - 功能全面的代码时间跟踪工具（WakaTime 的替代方案）。([Source Code](https://github.com/0pandadev/ziit)) `AGPL-3.0` `Docker`
 
-### 旅行规划
+### <a id="travel-organization"></a>旅行规划
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -2083,7 +2083,7 @@
 * [Surmai](https://surmai.app/) - 支持协作的个人及家庭旅行规划工具。([Demo](https://demo.surmai.app), [Source Code](https://github.com/rohitkumbhar/surmai)) `MIT` `Docker`
 * [TREK](https://github.com/liketrek/TREK) - 协作式旅行规划工具，支持交互式地图、每日行程、预算、行李清单、预订、旅行日志和 PWA。([Demo](https://demo.liketrek.com/)) `AGPL-3.0` `Docker/K8S`
 
-### URL 缩短工具
+### <a id="url-shorteners"></a>URL 缩短工具
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -2099,7 +2099,7 @@
 * * [Simple-URL-Shortener](https://github.com/azlux/Simple-URL-Shortener) - 遵循 KISS 原则的 URL 缩短服务，支持公开或私有模式（需要账户）。设计简约、轻量，无依赖项。([演示](https://u.azlux.fr)) `MIT` `PHP`
 * * [YOURLS](https://yourls.org/) - 一组 PHP 脚本，可用于搭建自己的 URL 缩短服务。功能包括密码保护、URL 自定义、书签工具、统计信息、API、插件和 JSONP。([源代码](https://github.com/YOURLS/YOURLS)) `MIT` `PHP`
 
-### 视频监控
+### <a id="video-surveillance"></a>视频监控
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -2116,7 +2116,7 @@
 * * [Viseron](https://viseron.netlify.app/) - 仅在本地运行的 NVR 和 AI 计算机视觉软件。支持物体检测、运动检测、人脸识别等功能，可帮助你监控家庭、办公室或任何需要监控的场所。([源代码](https://github.com/roflcoopter/viseron)) `MIT` `Docker`
 * * [Zoneminder](https://www.zoneminder.com/) - 支持 IP、USB 和模拟摄像机的闭路电视（CCTV）软件。([源代码](https://github.com/ZoneMinder/ZoneMinder)) `GPL-2.0` `PHP/deb`
 
-### VPN
+### <a id="vpn"></a>VPN
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -2126,7 +2126,7 @@
 
 *另请参阅： [Awesome-Tunneling](https://github.com/anderspitman/awesome-tunneling)*
 
-### Web 服务器
+### <a id="web-servers"></a>Web 服务器
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -2154,7 +2154,7 @@ Web 服务器和反向代理。 [Web 服务器](https://en.wikipedia.org/wiki/We
 * [Vinyl Cache](https://vinyl-cache.org/) - Web 应用加速器 / 缓存型 HTTP 反向代理（前身为 Varnish）。 ([Source Code](https://code.vinyl-cache.org/vinyl-cache/vinyl-cache)) `BSD-2-Clause` `Go/deb/Docker`
 * [Zoraxy](https://zoraxy.aroz.org/) - 通用 HTTP 反向代理和转发工具。 ([Source Code](https://github.com/tobychui/zoraxy)) `AGPL-3.0` `Go/Docker`
 
-### Wiki
+### <a id="wikis"></a>Wiki
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -2190,7 +2190,7 @@ Web 服务器和反向代理。 [Web 服务器](https://en.wikipedia.org/wiki/We
 
 ***
 
-## 许可证列表
+## <a id="list-of-licenses"></a>许可证列表
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -2237,13 +2237,13 @@ Web 服务器和反向代理。 [Web 服务器](https://en.wikipedia.org/wiki/We
 
 ***
 
-## 反功能特性
+## <a id="anti-features"></a>反功能特性
 
 * `⚠ ` - 依赖于用户无法控制的专有服务
 
 ***
 
-## 外部链接
+## <a id="external-links"></a>外部链接
 
 **[`^        back to top        ^`](#awesome-selfhosted)**
 
@@ -2257,11 +2257,11 @@ Web 服务器和反向代理。 [Web 服务器](https://en.wikipedia.org/wiki/We
 
 ***
 
-## 参与贡献
+## <a id="contributing"></a>参与贡献
 
 贡献指南请参阅[此处](https://github.com/awesome-selfhosted/awesome-selfhosted-data/blob/master/CONTRIBUTING.md)。
 
-## 许可证
+## <a id="license"></a>许可证
 
 本列表采用 [Creative Commons Attribution-ShareAlike 3.0 Unported](https://github.com/awesome-selfhosted/awesome-selfhosted/blob/master/LICENSE) 许可证。
 许可证条款摘要请参阅[此处](https://creativecommons.org/licenses/by-sa/3.0/)。
