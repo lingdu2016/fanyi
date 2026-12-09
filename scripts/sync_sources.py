@@ -1,5 +1,6 @@
 """只负责同步：读取 projects.json，下载原文件到 sources/，有变化才写入。不调用模型。
-下载后会把相对链接/图片改写成原仓库的绝对地址，这样原文放进本仓库后图片和链接仍然有效。
+sources/ 里保存的是官方原文，逐字一致，不做任何改写（改写会让翻译缓存失效、触发不必要的重翻）。
+相对链接/图片的绝对化，在翻译完成后由 fix_translation.py 对译文处理。
 """
 from __future__ import annotations
 
@@ -11,7 +12,7 @@ import urllib.request
 from datetime import datetime
 
 from common import SOURCES_DIR, load_config
-from mdfix import RepoRef, broken_anchor_links, rewrite_relative_links
+from mdfix import broken_anchor_links
 
 
 def fetch(url: str, retries: int = 3) -> bytes:
@@ -58,27 +59,20 @@ def main() -> int:
             failed.append(p.key)
             continue
 
-        rewritten = 0
+        # 只做检查、不改内容：原文自身失效的页内链接，提前提示，免得误以为是翻译造成的
         try:
-            text = data.decode("utf-8")
+            broken = broken_anchor_links(data.decode("utf-8"))
         except UnicodeDecodeError:
-            warn(f"{p.key}：不是 UTF-8 编码，跳过链接改写，按原样保存")
-        else:
-            text, stats = rewrite_relative_links(text, RepoRef(p.owner, p.repo, p.ref, p.path))
-            rewritten = stats.rewritten
-            data = text.encode("utf-8")
-            if stats.unresolved:
-                warn(f"{p.key}：{len(stats.unresolved)} 个相对链接超出仓库根目录，未改写：{'、'.join(stats.unresolved[:5])}")
-            broken = broken_anchor_links(text)
-            if broken:
-                warn(f"{p.key}：原文自身有 {len(broken)} 个页内链接找不到目标（官方原文就已失效）：{'、'.join(broken[:8])}")
+            broken = []
+        if broken:
+            warn(f"{p.key}：原文自身有 {len(broken)} 个页内链接找不到目标（官方原文就已失效）：{'、'.join(broken[:8])}")
 
         if target.exists() and target.read_bytes() == data:
             print(f"[未变化] {p.filename}")
             unchanged.append(p.key)
             continue
         target.write_bytes(data)
-        print(f"[已更新] {p.filename}（{len(data)} 字节，改写相对链接 {rewritten} 处）")
+        print(f"[已更新] {p.filename}（{len(data)} 字节）")
         changed.append(p.key)
 
     print(f"\n更新 {len(changed)}，未变化 {len(unchanged)}，失败 {len(failed)}")
