@@ -320,9 +320,63 @@ def _code_lines(text: str) -> Counter:
     return Counter(l.strip() for l, c in zip(lines, mask) if c and l.strip())
 
 
+# Markdown（CommonMark）规则：反斜杠 + 任意 ASCII 标点 = 该标点本身，渲染后反斜杠消失。
+# Action 用 remark 重新生成译文时会自动加这种转义（如 \( \) \& \: \#），不改变链接的实际地址。
+_ESCAPED = re.compile(r"\\([!-/:-@\[-`{-~])")
+# 链接/图片的目标地址：<...> 形式，或不含空白、允许一层括号、允许反斜杠转义的形式
+_DEST = re.compile(r"\]\(\s*(<(?:\\.|[^>\\\n])*>|(?:\\.|[^\s()\\]|\((?:\\.|[^\s()\\])*\))+)")
+_REFDEF_URL = re.compile(r"^( {0,3}\[[^\]\n]+\]:[ \t]*)(<(?:\\.|[^>\\\n])*>|\S+)", re.M)
+_ATTR_URL = re.compile(r"""\b(?:href|src|poster)\s*=\s*["']([^"']+)["']""", re.I)
+_AUTOLINK = re.compile(r"<(https?://[^>\s]+)>")
+# 正文里直接写出的网址：遇到空白、括号引号、中日韩文字或全角标点就结束
+_BARE = re.compile(r"https?://[^\s<>\"'\])\u3000-\u303f\uff00-\uffef\u4e00-\u9fff]+")
+
+
+def unescape_md(s: str) -> str:
+    return _ESCAPED.sub(r"\1", s)
+
+
+def _clean_url(raw: str, bare: bool = False) -> str | None:
+    u = raw.strip()
+    if u.startswith("<") and u.endswith(">"):
+        u = u[1:-1]
+    u = html.unescape(unescape_md(u))
+    if bare:
+        u = u.rstrip(".,;:!?*_~")
+    return u if re.match(r"^https?://", u) else None
+
+
 def _urls(text: str) -> set[str]:
-    found = re.findall(r"https?://[^\s<>\"')\]]+", _prose(text))
-    return {u.rstrip(".,;:!?") for u in found}
+    """抽取正文中的所有网址，并把 Markdown 转义还原后再比较。
+    只还原转义字符，不改动路径、参数、协议和锚点；不改动任何文件内容。"""
+    body = _prose(text)
+    found: set[str] = set()
+
+    def add(raw: str, bare: bool = False) -> None:
+        u = _clean_url(raw, bare)
+        if u:
+            found.add(u)
+
+    def dest(m: re.Match) -> str:
+        add(m.group(1))
+        return "]("  # 取出后抹掉，免得被“正文网址”规则重复截取
+
+    def refdef(m: re.Match) -> str:
+        add(m.group(2))
+        return m.group(1)
+
+    def autolink(m: re.Match) -> str:
+        add(m.group(1))
+        return " "
+
+    body = _DEST.sub(dest, body)
+    body = _REFDEF_URL.sub(refdef, body)
+    for m in _ATTR_URL.finditer(body):
+        add(m.group(1))
+    body = _AUTOLINK.sub(autolink, body)
+    for m in _BARE.finditer(body):
+        add(m.group(0), bare=True)
+    return found
 
 
 def audit(source: str, translated: str) -> list[str]:
@@ -352,9 +406,9 @@ def audit(source: str, translated: str) -> list[str]:
 
     su, tu = _urls(source), _urls(translated)
     if su - tu:
-        msgs.append(f"译文缺少 {len(su - tu)} 个原文网址，例如：{'；'.join(sorted(su - tu)[:3])}")
+        msgs.append(f"译文缺少 {len(su - tu)} 个原文网址（已排除 Markdown 转义的差异），例如：{'；'.join(sorted(su - tu)[:5])}")
     if tu - su:
-        msgs.append(f"译文多出 {len(tu - su)} 个原文没有的网址，例如：{'；'.join(sorted(tu - su)[:3])}")
+        msgs.append(f"译文多出 {len(tu - su)} 个原文没有的网址（已排除 Markdown 转义的差异），例如：{'；'.join(sorted(tu - su)[:5])}")
 
     body = re.sub(r"https?://\S+|<[^>]*>", "", _prose(translated))
     cjk = len(re.findall(r"[\u4e00-\u9fff]", body))
