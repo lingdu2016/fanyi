@@ -1,0 +1,9 @@
+{
+  "text": "译文整体准确、流畅，基本忠实地传达了原文含义。少数措辞存在轻微意译，但没有实质性语义偏差。\n\nok",
+  "reasoning": "",
+  "toolCalls": [],
+  "finishReason": "stop",
+  "model": "gpt-5.6",
+  "logprobs": [],
+  "duration": 6792.234747999988
+}

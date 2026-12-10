@@ -1,0 +1,9 @@
+{
+  "text": "译文整体准确、流畅，完整保留了原文的技术含义、项目名称、链接和 Markdown 结构，仅存在少量术语表达上的细微差异，不影响理解。\nok",
+  "reasoning": "",
+  "toolCalls": [],
+  "finishReason": "stop",
+  "model": "gpt-5.6",
+  "logprobs": [],
+  "duration": 14174.892015999998
+}
