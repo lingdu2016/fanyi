@@ -2,28 +2,36 @@
   "timezone": "Asia/Shanghai",
   "projects": [
     {
-      "url": "https://github.com/ziadoz/awesome-php/blob/master/README.md",
-      "cron": "05 12 10 * *"
+      "url": "https://github.com/arch3rPro/Awesome-Docker/blob/main/README.md",
+      "cron": "05 23 10 * *"
     },
     {
-      "url": "https://github.com/veggiemonk/awesome-docker/blob/master/README.md",
+      "url": "https://github.com/yourselfhosted/slash/blob/main/README.md",
       "cron": "0 3 11 * *"
     },
     {
+      "url": "https://github.com/ziadoz/awesome-php/blob/master/README.md",
+      "cron": "0 2 10 * *"
+    },
+    {
+      "url": "https://github.com/veggiemonk/awesome-docker/blob/master/README.md",
+      "cron": "0 2 11 * *"
+    },
+    {
       "url": "https://github.com/pelikhan/action-continuous-translation/blob/main/README.md",
-      "cron": "0 3 6 * *"
+      "cron": "0 2 6 * *"
     },
     {
       "url": "https://github.com/awesome-selfhosted/awesome-selfhosted/blob/master/README.md",
-      "cron": "0 3 5 * *"
+      "cron": "0 2 5 * *"
     },
     {
       "url": "https://github.com/louislam/uptime-kuma/blob/master/README.md",
-      "cron": "0 3 4 * *"
+      "cron": "0 2 4 * *"
     },
     {
       "url": "https://github.com/0xfurai/peekaping/blob/main/README.md",
-      "cron": "0 3 2 * *"
+      "cron": "0 2 2 * *"
     }
   ]
 }
