@@ -6,7 +6,7 @@ name: Translate
 # 每天检查而不是只在到期当天执行，是为了在定时任务延迟或丢失时自动补上。
 on:
   schedule:
-    - cron: "30 19 * * *"
+    - cron: "00 04 * * *"
   workflow_dispatch:
     inputs:
       force:
