@@ -5,6 +5,7 @@ sources/ 里保存的是官方原文，逐字一致，不做任何改写（改�
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import time
 import urllib.error
@@ -39,7 +40,18 @@ def main() -> int:
         action="store_true",
         help="仅当 projects.json 时区的当天为 1 日时才执行（用于定时触发）",
     )
+    parser.add_argument(
+        "--missing-only",
+        action="store_true",
+        help="只下载 sources/ 里还没有原文件的项目（用于 projects.json 被修改后的自动同步，不更新已有项目）",
+    )
     args = parser.parse_args()
+
+    # 在 GitHub Actions 里按触发方式自动选择模式（本地运行没有这个变量，等同于手动全量同步）：
+    #   schedule → 仅 1 日执行；push（projects.json 被修改）→ 只补下载缺少的；其他（手动）→ 全量
+    event = os.environ.get("GITHUB_EVENT_NAME", "")
+    args.only_on_first_day = args.only_on_first_day or event == "schedule"
+    args.missing_only = args.missing_only or event == "push"
 
     tz, projects = load_config()
     now = datetime.now(tz)
@@ -52,6 +64,10 @@ def main() -> int:
 
     for p in projects:
         target = SOURCES_DIR / p.filename
+        if args.missing_only and target.exists():
+            print(f"[已存在，跳过] {p.filename}")
+            unchanged.append(p.key)
+            continue
         try:
             data = fetch(p.raw_url)
         except RuntimeError as exc:
