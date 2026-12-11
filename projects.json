@@ -3,19 +3,19 @@
   "projects": [
     {
       "url": "https://github.com/arch3rPro/Awesome-Docker/blob/main/README.md",
-      "cron": "05 23 10 * *"
+      "cron": "05 23 12 * *"
     },
     {
       "url": "https://github.com/yourselfhosted/slash/blob/main/README.md",
-      "cron": "0 3 11 * *"
+      "cron": "0 3 12 * *"
     },
     {
       "url": "https://github.com/ziadoz/awesome-php/blob/master/README.md",
-      "cron": "0 2 10 * *"
+      "cron": "0 2 13 * *"
     },
     {
       "url": "https://github.com/veggiemonk/awesome-docker/blob/master/README.md",
-      "cron": "0 2 11 * *"
+      "cron": "0 2 14 * *"
     },
     {
       "url": "https://github.com/pelikhan/action-continuous-translation/blob/main/README.md",
