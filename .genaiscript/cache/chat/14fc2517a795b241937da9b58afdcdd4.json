@@ -1,0 +1,9 @@
+{
+  "text": "```T000\nSlash\n```\n\n```P001\n**Slash** 是一个开源、自托管平台，旨在帮助你整理、管理和分享最重要的链接。你可以轻松创建可自定义、易于阅读和记忆的快捷链接，从而简化链接管理。使用标签对链接进行分类，并轻松地与团队成员或公众分享。\n```\n\n```T002\n演示\n```\n\n```T003\n背景\n```\n\n```T004\n在当今的工作环境中，重要信息往往以链接的形式散落在云端。我们深知，为了找到一个正确的链接，不断翻阅电子邮件、消息和网站是多么令人烦恼。链接往往冗长、复杂，而且很容易淹没在大量信息中。记住和分享这些链接也并非易事。\n```\n\n```P005\n因此，我们开发了 Slash，将这些链接转换为易于访问、查找和分享的快捷链接（例如 `s/shortcut`）。告别混乱的链接管理，让 Slash 为你的日常在线工作流程带来井然有序的体验。\n```\n\n```T006\n链接混乱\n```\n\n```T007\n功能特性\n```\n\n```P008\n* 为任意 URL 创建可自定义的 `s/` 短链接。\n```\n\n```T009\n公开分享短链接，或仅与团队成员分享。\n```\n\n```T010\n查看链接流量及来源的分析数据。\n```\n\n```T011\n通过浏览器扩展轻松访问快捷链接。\n```\n\n```T012\n通过 Collection 在任何浏览器中与任何人分享快捷链接。\n```\n\n```T013\n开源、自托管解决方案。\n```\n\n```T014\n几秒钟即可通过 Docker 部署\n```\n\n```P015\n了解更多信息，请参阅 [使用 Docker 自托管 Slash](https://github.com/yourselfhosted/slash/blob/main/docs/install.md)。通过 Slash 的[快捷链接](https://github.com/yourselfhosted/slash/blob/main/docs/getting-started/shortcuts.md)和[集合](https://github.com/yourselfhosted/slash/blob/main/docs/getting-started/collections.md)入门。\n```\n\n```T016\n浏览器扩展\n```\n\n```T017\nSlash 提供了一个浏览器扩展，让你可以在搜索栏中使用快捷链接，直接跳转到对应的 URL。\n```\n\n```P018\n了解更多信息，请参阅 [Slash 的浏览器扩展](https://github.com/yourselfhosted/slash/blob/main/docs/install-browser-extension.md)。\n```\n\n```T019\n基于 Chromium 的浏览器\n```\n\n```P020\n对于基于 Chromium 的浏览器（Chrome、Edge、Arc 等），你可以从 [Chrome 网上应用店](https://chrome.google.com/webstore/detail/slash/ebaiehmkammnacjadffpicipfckgeobg)安装此扩展。\n```\n\n```T021\nFirefox\n```\n\n```P022\n对于 Firefox，你可以从 [Firefox 附加组件](https://addons.mozilla.org/firefox/addon/your-slash/)安装此扩展。\n```",
+  "reasoning": "",
+  "toolCalls": [],
+  "finishReason": "stop",
+  "model": "gpt-5.6",
+  "logprobs": [],
+  "duration": 18310.497423
+}
