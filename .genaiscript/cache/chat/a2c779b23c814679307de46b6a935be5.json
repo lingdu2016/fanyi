@@ -1,0 +1,9 @@
+{
+  "text": "整体翻译质量较高，绝大多数技术术语、项目介绍和功能描述均忠实于原文，语义准确自然，符合简体中文技术文档风格。存在一处明显的 Markdown 链接内容转义问题，但不影响主要信息的理解。\n\n具体问题：\n1. **Unmanic 的开源地址**\n   - 原文：`\\[Unmanic/unmanic]\\( <https://github.com/>`\n   - 译文：`\\\\\\[Unmanic/unmanic]\\\\( <https://github.com/>`\n   - 问题：译文额外增加了反斜杠转义字符，与原文不一致。虽然原文链接本身格式不完整，但翻译时不应擅自修改其内容。\n\n其余内容翻译准确，没有发现明显的语义偏差、遗漏或错误翻译。\n\nok",
+  "reasoning": "",
+  "toolCalls": [],
+  "finishReason": "stop",
+  "model": "gpt-5.6",
+  "logprobs": [],
+  "duration": 7938.568190999969
+}

@@ -1,0 +1,9 @@
+{
+  "text": "整体翻译质量较高，大部分内容准确、自然，能够忠实传达原文含义。但 CS:GO 和 ARK 两行的应用简介未翻译，且链接文字被错误地替换为中文描述，导致链接文本与原文不一致。\n\n**具体问题：**\n\n1. **CS:GO 行**\n   - 原文：`Counter-Strike: Global Offensive dedicated servers`\n   - 译文：`Counter-Strike: Global Offensive dedicated servers`\n   - 问题：应用简介未翻译。建议译为“Counter-Strike: Global Offensive 专用服务器”。\n   - 此外，开源地址的链接文字被改成了中文描述，原本的 `CM2Walki/csgo` 应予以保留。\n\n2. **ARK 行**\n   - 原文：`ARK: Survival Evolved dedicated server, supporting mods and multiple maps`\n   - 译文：`ARK: Survival Evolved dedicated server, supporting mods and multiple maps`\n   - 问题：应用简介完全未翻译。建议译为“ARK: Survival Evolved 专用服务器，支持 MOD 和多张地图”。\n   - 此外，开源地址的链接文字被改成了中文描述，原本的 `thmhoag/arkserver` 应予以保留。\n\n其余部分翻译准确，专业术语使用基本一致，没有明显的语义偏差。\n\nbad",
+  "reasoning": "",
+  "toolCalls": [],
+  "finishReason": "stop",
+  "model": "gpt-5.6",
+  "logprobs": [],
+  "duration": 8515.84902600001
+}

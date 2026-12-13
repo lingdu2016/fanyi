@@ -1,0 +1,9 @@
+{
+  "text": "译文准确、完整地传达了原文含义，专业术语和技术描述翻译自然，没有明显的遗漏、误译或语义偏差。\n\nok",
+  "reasoning": "",
+  "toolCalls": [],
+  "finishReason": "stop",
+  "model": "gpt-5.6",
+  "logprobs": [],
+  "duration": 4426.902187000029
+}

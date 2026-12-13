@@ -1,0 +1,9 @@
+{
+  "text": "```P000\nAwesome Docker[![Awesome](https://camo.githubusercontent.com/3418ba3754faddfb88c5cbdc94c31ad670fc693c8caa59bc2806c9836acc04e4/68747470733a2f2f617765736f6d652e72652f62616467652e737667)](https://awesome.re/)\n```\n\n```P001\n[中文](README_ZH.md) | [English](README.md)\n```",
+  "reasoning": "",
+  "toolCalls": [],
+  "finishReason": "stop",
+  "model": "gpt-5.6",
+  "logprobs": [],
+  "duration": 9321.769758
+}
