@@ -1,0 +1,9 @@
+{
+  "text": "```P001\n如果你想参与贡献，请先阅读 [CONTRIBUTING.md](https://github.com/veggiemonk/awesome-docker/blob/master/.github/CONTRIBUTING.md)。\n如果此列表不够完整，欢迎贡献内容，让它更加完善。\n如果你发现此处的某个链接已经不再适合收录，可以提交 [Pull Request][editreadme] 来改进此文件。感谢你的参与！\n```\n\n```P002\n*来源：* [什么是 Docker](https://www.docker.com/why-docker/)\n```",
+  "reasoning": "",
+  "toolCalls": [],
+  "finishReason": "stop",
+  "model": "gpt-5.6",
+  "logprobs": [],
+  "duration": 8796.405848999999
+}

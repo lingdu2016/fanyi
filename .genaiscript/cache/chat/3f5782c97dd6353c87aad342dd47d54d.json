@@ -1,0 +1,9 @@
+{
+  "text": "整体翻译准确，技术术语和功能描述基本忠实于原文。个别措辞存在轻微偏差，例如 OpenRun 的 “authenticates” 译为“验证”不够准确，更适合译为“进行身份验证”，但不影响整体含义。\n\nok",
+  "reasoning": "",
+  "toolCalls": [],
+  "finishReason": "stop",
+  "model": "gpt-5.6",
+  "logprobs": [],
+  "duration": 16497.696141000022
+}

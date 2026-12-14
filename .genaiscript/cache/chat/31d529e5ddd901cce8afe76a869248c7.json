@@ -1,0 +1,9 @@
+{
+  "text": "整体翻译质量较高，绝大多数技术术语、功能描述和项目介绍均忠实于原文，语义准确，中文表达自然。少数地方存在轻微偏差，但不影响整体理解。\n\nok",
+  "reasoning": "",
+  "toolCalls": [],
+  "finishReason": "stop",
+  "model": "gpt-5.6",
+  "logprobs": [],
+  "duration": 8373.768527000037
+}

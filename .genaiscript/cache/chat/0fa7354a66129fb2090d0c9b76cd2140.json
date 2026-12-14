@@ -1,0 +1,9 @@
+{
+  "text": "整体翻译质量较高，准确传达了原文的技术内容和资源介绍，中文表达自然流畅；少数词语存在轻微语义偏差，例如将 “more general” 译为“更全面”，但不影响文档整体含义。\n\nok",
+  "reasoning": "",
+  "toolCalls": [],
+  "finishReason": "stop",
+  "model": "gpt-5.6",
+  "logprobs": [],
+  "duration": 16606.877838999964
+}
