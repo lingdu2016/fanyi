@@ -2,6 +2,10 @@
   "timezone": "Asia/Shanghai",
   "projects": [
     {
+      "url": "https://github.com/just-containers/s6-overlay/blob/master/README.md",
+      "cron": "05 23 15 * *"
+    },
+    {
       "url": "https://github.com/arch3rPro/Awesome-Docker/blob/main/README.md",
       "cron": "05 23 12 * *"
     },
