@@ -1,0 +1,9 @@
+{
+  "text": "译文整体准确、完整，技术术语和配置说明基本忠实于原文，没有明显改变原文含义的错误。\n\nok",
+  "reasoning": "",
+  "toolCalls": [],
+  "finishReason": "stop",
+  "model": "gpt-5.6",
+  "logprobs": [],
+  "duration": 7229.15501599999
+}

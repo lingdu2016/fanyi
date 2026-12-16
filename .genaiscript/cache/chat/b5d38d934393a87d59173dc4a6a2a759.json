@@ -1,0 +1,9 @@
+{
+  "text": "译文整体准确、流畅，技术术语和技术细节基本忠实于原文，但存在一处内容遗漏：\n\n- **主标题部分**：原文 `# s6-overlay` 后包含 Build Status 状态徽章及其链接，译文将其完全删除。按照翻译要求，徽章应原样保留。\n\n其余内容没有发现明显的语义误译或技术含义偏差。\n\nbad",
+  "reasoning": "",
+  "toolCalls": [],
+  "finishReason": "stop",
+  "model": "gpt-5.6",
+  "logprobs": [],
+  "duration": 7665.102897999997
+}
